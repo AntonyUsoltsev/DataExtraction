@@ -1,0 +1,23 @@
+    # Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (Readability baseline)
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+
+# Данные WebClasSeg-25 (скачиваются с Zenodo локально)
+page_block_classifier/data_zenodo/
+page_block_classifier/data_prepared/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Результаты прогона парсеров
+html_parsers_compare/output/

@@ -1,0 +1,234 @@
+Subject: [PATCH] Experiments with different parsers
+---
+Index: main.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/main.py b/main.py
+new file mode 100644
+--- /dev/null	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
++++ b/main.py	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
+@@ -0,0 +1,5 @@
++from utils.runner import ParserRunner
++
++if __name__ == "__main__":
++    runner = ParserRunner()
++    runner.run_all()
+Index: parsers/base_parser.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/parsers/base_parser.py b/parsers/base_parser.py
+new file mode 100644
+--- /dev/null	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
++++ b/parsers/base_parser.py	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
+@@ -0,0 +1,13 @@
++import requests
++
++
++class BaseParser:
++    URL = "https://www.iis.nsk.su/conferences"
++
++    def fetch(self):
++        """Load HTML from website."""
++        return requests.get(self.URL).text
++
++    def parse(self):
++        """Override in subclasses."""
++        raise NotImplementedError("Parse method must be implemented in subclass")
+Index: parsers/bs4_parser.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/parsers/bs4_parser.py b/parsers/bs4_parser.py
+new file mode 100644
+--- /dev/null	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
++++ b/parsers/bs4_parser.py	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
+@@ -0,0 +1,23 @@
++from bs4 import BeautifulSoup
++from .base_parser import BaseParser
++
++
++class BS4Parser(BaseParser):
++    name = "BeautifulSoup"
++
++    def parse(self):
++        soup = BeautifulSoup(self.fetch(), "html.parser")
++        conferences = []
++
++        for item in soup.select(".news-item-wrapper"):
++            title_el = item.select_one(".news-title a")
++            date_el = item.select_one(".news-date time")
++            ext_link_el = item.select_one(".news-image a")
++
++            conferences.append({
++                "title": title_el.text.strip() if title_el else None,
++                "date": date_el.text.strip() if date_el else None,
++                "page_link": "https://www.iis.nsk.su" + title_el["href"] if title_el else None,
++                "external_link": ext_link_el["href"] if ext_link_el else None,
++            })
++        return conferences
+Index: parsers/lxml_parser.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/parsers/lxml_parser.py b/parsers/lxml_parser.py
+new file mode 100644
+--- /dev/null	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
++++ b/parsers/lxml_parser.py	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
+@@ -0,0 +1,35 @@
++import requests
++from lxml import html
++from .base_parser import BaseParser
++
++
++class LXMLParser(BaseParser):
++    name = "LXML"
++
++    def parse(self):
++        page = requests.get(self.URL).content
++        tree = html.fromstring(page)
++
++        blocks = tree.xpath('//div[contains(@class, "news-item-wrapper")]')
++        results = []
++
++        for b in blocks:
++            title = b.xpath('.//div[contains(@class,"news-title")]//a/text()')
++            title = title[0].strip() if title else None
++
++            page_link = b.xpath('.//div[contains(@class,"news-title")]//a/@href')
++            page_link = "https://www.iis.nsk.su" + page_link[0] if page_link else None
++
++            date = b.xpath('.//div[contains(@class,"news-date")]//time/text()')
++            date = date[0].strip() if date else None
++
++            ext_link = b.xpath('.//div[contains(@class,"news-image")]//a/@href')
++            ext_link = ext_link[0] if ext_link else None
++
++            results.append({
++                "title": title,
++                "date": date,
++                "page_link": page_link,
++                "external_link": ext_link,
++            })
++        return results
+Index: parsers/selectolax_parser.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/parsers/selectolax_parser.py b/parsers/selectolax_parser.py
+new file mode 100644
+--- /dev/null	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
++++ b/parsers/selectolax_parser.py	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
+@@ -0,0 +1,24 @@
++from selectolax.parser import HTMLParser
++from .base_parser import BaseParser
++
++
++class SelectolaxParser(BaseParser):
++    name = "Selectolax"
++
++    def parse(self):
++        tree = HTMLParser(self.fetch())
++        results = []
++
++        for item in tree.css(".news-item-wrapper"):
++            title_node = item.css_first(".news-title a")
++            date_node = item.css_first(".news-date time")
++            ext_node = item.css_first(".news-image a")
++
++            results.append({
++                "title": title_node.text(strip=True) if title_node else None,
++                "date": date_node.text(strip=True) if date_node else None,
++                "page_link": "https://www.iis.nsk.su" + title_node.attributes.get("href") if title_node else None,
++                "external_link": ext_node.attributes.get("href") if ext_node else None,
++            })
++
++        return results
+Index: parsers/selenium_parser.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/parsers/selenium_parser.py b/parsers/selenium_parser.py
+new file mode 100644
+--- /dev/null	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
++++ b/parsers/selenium_parser.py	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
+@@ -0,0 +1,32 @@
++from .base_parser import BaseParser
++
++
++class SeleniumParser(BaseParser):
++    name = "Selenium"
++
++    def parse(self):
++        try:
++            from selenium import webdriver
++            from selenium.webdriver.common.by import By
++        except ImportError:
++            print("Selenium is not installed.")
++            return []
++
++        driver = webdriver.Chrome()
++        driver.get(self.URL)
++
++        items = driver.find_elements(By.CSS_SELECTOR, ".news-item-wrapper")
++        results = []
++
++        for item in items:
++            title_el = item.find_element(By.CSS_SELECTOR, ".news-title a")
++            date_el = item.find_element(By.CSS_SELECTOR, ".news-date time")
++
++            results.append({
++                "title": title_el.text,
++                "date": date_el.text,
++                "page_link": title_el.get_attribute("href")
++            })
++
++        driver.quit()
++        return results
+Index: utils/runner.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/utils/runner.py b/utils/runner.py
+new file mode 100644
+--- /dev/null	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
++++ b/utils/runner.py	(revision 762fc9348fa5b63246bcf00f8b9827d2805ffc46)
+@@ -0,0 +1,30 @@
++from parsers.bs4_parser import BS4Parser
++from parsers.lxml_parser import LXMLParser
++from parsers.selectolax_parser import SelectolaxParser
++from parsers.selenium_parser import SeleniumParser
++
++
++class ParserRunner:
++    def __init__(self):
++        """List of parsers to be run"""
++        self.parsers = [
++            BS4Parser(),
++            LXMLParser(),
++            SelectolaxParser(),
++            SeleniumParser(),
++        ]
++
++    def run_all(self):
++
++        print("\n===== STARTING ALL PARSERS =====\n")
++
++        for parser in self.parsers:
++            print(f"\n--- {parser.name} ---")
++            try:
++                results = parser.parse()
++                for row in results:
++                    print(row)
++            except Exception as e:
++                print(f"Error in {parser.name}: {e}")
++
++        print("\n===== DONE =====\n")

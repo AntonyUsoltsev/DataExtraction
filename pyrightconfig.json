@@ -1,0 +1,16 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "html_parsers_compare",
+      "extraPaths": ["html_parsers_compare"]
+    },
+    {
+      "root": "main_content_detection",
+      "extraPaths": ["main_content_detection"]
+    },
+    {
+      "root": "page_block_classifier",
+      "extraPaths": ["page_block_classifier"]
+    }
+  ]
+}
