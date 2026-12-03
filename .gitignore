@@ -1,4 +1,4 @@
-    # Python
+# Python
 __pycache__/
 *.pyc
 .venv/
@@ -21,3 +21,12 @@ Thumbs.db
 
 # Результаты прогона парсеров
 html_parsers_compare/output/
+
+# Генерируемые результаты
+/output/
+/ontology_population/evaluation/result.json
+
+# Локальные ключи и настройки окружения
+.env
+.env.*
+!.env.example

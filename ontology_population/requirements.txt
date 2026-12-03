@@ -1,0 +1,7 @@
+-r ../main_content_detection/requirements.txt
+scikit-learn==1.8.0
+requests>=2.31,<3
+joblib>=1.3,<2
+rdflib==7.2.1
+playwright>=1.40,<2
+openai==3.41.0

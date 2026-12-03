@@ -1,0 +1,36 @@
+{
+  "urls": [
+    "https://huggingface.co/openai-community/gpt2",
+    "https://huggingface.co/datasets/rajpurkar/squad",
+    "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "https://www.kaggle.com/datasets/uciml/iris",
+    "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+    "https://huggingface.co/datasets/Vyber07/cyber-security"
+  ],
+  "ontology": "../ontology/ml_2025-actual.ttl",
+  "out": "../output/ontology.ttl",
+  "model": "../main_content_detection/content_model.joblib",
+  "show_sources": true,
+  "extraction": {
+    "engine": "routerai",
+    "model": "qwen/qwen-2.5-7b-instruct",
+    "base_url": "https://routerai.ru/api/v1",
+    "max_tokens": 2000,
+    "max_chars": 16000,
+    "max_blocks": 40,
+    "max_block_chars": 2000
+  },
+  "profiles": {
+    "default": {
+      "kind": "unknown",
+      "render_js": false,
+      "content_selector": "main, article",
+      "title_selector": "h1"
+    },
+    "kaggle": {
+      "render_js": true,
+      "content_selector": "body",
+      "title_selector": "h1"
+    }
+  }
+}

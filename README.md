@@ -1,80 +1,57 @@
 # DataExtraction
 
-Методы извлечения и структурного анализа данных с веб-страниц (практика / ВКР).
+Код анализа веб-страниц и извлечения сведений о моделях и датасетах в RDF-онтологию.
 
 ## Структура
 
-```text
-DataExtraction/
-  html_parsers_compare/      практика 1 сем: сравнение HTML-парсеров
-  main_content_detection/    content vs boilerplate (+ baseline)
-  page_block_classifier/     7 функциональных классов блоков страницы
-```
+| Каталог | Содержимое |
+|---|---|
+| [ontology_population](ontology_population/README.md) | Загрузка страниц Hugging Face и Kaggle, извлечение по правилам или через LLM, проверка фактов, запись RDF и оценка качества |
+| [main_content_detection](main_content_detection/README.md) | Обучение и применение логистической регрессии для отделения содержательного текста от служебного; используется в `ontology_population` |
+| [html_parsers_compare](html_parsers_compare/README.md) | Сравнение способов извлечения данных из HTML |
+| [page_block_classifier](page_block_classifier/README.md) | Эксперименты с классификацией функциональных блоков страницы; в наполнение онтологии не подключены |
+| [ontology](ontology/ml_2025-actual.ttl) | Исходная онтология, используемая конфигом и тестами |
 
-| Каталог | Задача | Источник |
-|---------|--------|----------|
-| `html_parsers_compare/` | BS4, lxml, Selectolax, Selenium | сайт ИСИ `/conferences` |
-| `main_content_detection/` | бинарная классификация листьев DOM | [html-boilerplate-labeled](https://huggingface.co/datasets/williambrach/html-boilerplate-labeled) |
-| `page_block_classifier/` | FC-сегментация (Title, Header, Navigation, …) | [WebClasSeg-25](https://doi.org/10.5281/zenodo.14881792) |
+`DataExtraction` — корень Git-репозитория. Соседние каталоги с документами и статьями для запуска не нужны.
 
-```text
-HTML-страница
-    ├─► html_parsers_compare/      парсеры / селекторы     → извлечение фактов
-    ├─► main_content_detection/     content vs boilerplate  → фильтр шума
-    └─► page_block_classifier/     7 FC-классов            → структура для ОПИВ / ИНИР
-```
+## Запуск
 
-## Быстрый старт
-
-### html_parsers_compare
+Все команды выполняются из каталога `DataExtraction`. Для нового клона:
 
 ```powershell
-cd html_parsers_compare
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python main.py
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pip install -r requirements.txt
+& $python -m playwright install chromium
+& $python .\ontology_population\from_url.py
 ```
 
-### main_content_detection
+Существующее окружение `main_content_detection/.venv` можно использовать без переноса: укажите его Python в `$python` или в IDE. Точка запуска — `ontology_population/from_url.py`.
+
+Ссылки, пути и режим извлечения задаются в [config.json](ontology_population/config.json):
+
+- `urls` — страницы для обработки;
+- `ontology` и `out` — исходная онтология и файл результата;
+- `extraction.engine` — `routerai` или `rules`;
+- `extraction.model` — ID модели RouterAI.
+
+Для `routerai` задайте `ROUTERAI_API_KEY` в переменных окружения IDE или терминала. Ключ в конфиг не записывается. В режиме `rules` LLM не вызывается, но страницы по-прежнему загружаются из интернета.
+
+По умолчанию используется `ontology/ml_2025-actual.ttl`, результат записывается в `output/ontology.ttl`.
+Существующий выходной файл перезаписывается. Исходная онтология защищена от перезаписи.
+
+В репозиторий входят исходная онтология, код, небольшой обученный файл `main_content_detection/content_model.joblib`, эталон и HTML-снимки пилота. LR-модель совместима с закреплённой версией scikit-learn 1.8.0; повторное обучение для обычного запуска не нужно.
+Окружения Python, ключи и генерируемые результаты не нужны в Git. Зависимости устанавливаются из `requirements.txt`; Chromium — отдельной командой выше.
+
+## Проверки
+
+Предварительная оценка правил на сохранённых HTML и запуск тестов не требуют сети:
 
 ```powershell
-cd main_content_detection
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-npm install
-python run_experiments.py --max-pages 500 --test-fraction 0.2 --seed 42
+& $python .\ontology_population\evaluate.py --engine rules --split dev --allow-draft
+& $python -m unittest discover -s .\ontology_population\tests -v
 ```
 
-### page_block_classifier
+`--allow-draft` разрешает предварительные метрики по ещё не подтверждённому эталону. Для сравнения с LLM используется `--engine both`; это вызывает RouterAI.
 
-```powershell
-cd page_block_classifier
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python prepare_data.py --zenodo-dir .\data_zenodo --out .\data_prepared --max-pages 0
-python run_experiments.py --data-root .\data_prepared --max-pages 0
-```
-
-Подробные инструкции — в README каждого каталога.
-
-## Требования
-
-- Python 3.10+
-- Node.js (только для baseline Readability в `main_content_detection/`)
-
-## Данные
-
-- `main_content_detection/` — Hugging Face, загрузка при запуске
-- `page_block_classifier/` — Zenodo в `data_zenodo/`, затем `prepare_data.py`
-
-## GitHub
-
-```powershell
-cd DataExtraction
-git init
-git add .
-git commit -m "Initial commit"
-```
+Установка зависимостей, подготовка Chromium, просмотр источников, аудит онтологии и описание классов — в [README модуля](ontology_population/README.md). Для остальных экспериментов инструкции находятся в README соответствующих каталогов.

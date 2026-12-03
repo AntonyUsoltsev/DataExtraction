@@ -1,0 +1,3 @@
+# Preserve the supplied ontology byte-for-byte, including original whitespace.
+ontology/*.ttl -text -whitespace
+*.joblib binary
