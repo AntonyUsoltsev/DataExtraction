@@ -1,9 +1,8 @@
-"""Сравнение значений без изменения результатов извлечения."""
 import re
 from decimal import Decimal
 
-from ..extraction.fact_normalizer import FactNormalizer
-from ..rdf.repository import LANGUAGES
+from ontology_population.extraction.fact_normalizer import FactNormalizer
+from ontology_population.rdf.repository import LANGUAGES
 
 
 class ValueCanonicalizer:
@@ -13,7 +12,9 @@ class ValueCanonicalizer:
                    'sample': 'samples', 'samples': 'samples', 'response': 'responses', 'responses': 'responses',
                    'row': 'rows', 'rows': 'rows', 'question-answer pair': 'question-answer pairs',
                    'question-answer pairs': 'question-answer pairs', 'question answer pair': 'question-answer pairs',
-                   'question answer pairs': 'question-answer pairs'}
+                   'question answer pairs': 'question-answer pairs',
+                   **{unit + suffix: unit + 's' for unit in ['document', 'image', 'book', 'word', 'token']
+                      for suffix in ['', 's']}}
 
     def __init__(self, repository):
         self.repository = repository

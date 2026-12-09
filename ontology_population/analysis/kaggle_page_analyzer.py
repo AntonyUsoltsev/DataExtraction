@@ -1,12 +1,14 @@
-"""Kaggle URL and content selection rules."""
 from urllib.parse import urlparse
 import re
 from bs4 import BeautifulSoup
 
 from .default_page_analyzer import DefaultPageAnalyzer, DEFAULT_MODEL
+from .html_utils import css_selector
 
 
 class KagglePageAnalyzer(DefaultPageAnalyzer):
+    """Загружает Kaggle с JavaScript и ограничивает источник выбранной вариацией модели."""
+
     def __init__(self, model_path=DEFAULT_MODEL, profile=None):
         settings = {'render_js': True, 'content_selector': 'body', 'title_selector': 'h1'}
         settings.update(profile or {})
@@ -57,7 +59,7 @@ class KagglePageAnalyzer(DefaultPageAnalyzer):
             container = container.parent
         if container is None or container.name in {'body', 'html', '[document]'}:
             raise ValueError('Не удалось отделить описание вариации от общей карточки Kaggle')
-        selector = self._selector(container)
+        selector = css_selector(container)
         analyzer = DefaultPageAnalyzer(self.model_path, {**self.profile, 'content_selector': selector})
         page = analyzer.analyze_html(canonical, html)
         page.kind = 'model'

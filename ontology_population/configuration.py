@@ -1,4 +1,3 @@
-"""Загрузка, проверка и разрешение путей конфигурации."""
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -8,6 +7,8 @@ DEFAULT_MODEL = Path(__file__).resolve().parents[1] / 'main_content_detection/co
 
 @dataclass
 class AppConfig:
+    """Настройки запуска: проверяет JSON и разрешает пути относительно файла конфигурации."""
+
     path: Path
     urls: list[str]
     ontology: Path
@@ -67,11 +68,13 @@ class AppConfig:
 
     @staticmethod
     def _validate_extraction(extraction):
-        keys = {'engine', 'model', 'base_url', 'max_tokens', 'max_chars', 'max_blocks', 'max_block_chars'}
+        keys = {'engine', 'model', 'base_url', 'max_tokens', 'max_chars', 'max_blocks', 'max_block_chars', 'use_lr'}
         if not isinstance(extraction, dict) or extraction.keys() - keys:
             raise ValueError('Неизвестные параметры extraction')
         if extraction.get('engine', 'rules') not in {'rules', 'routerai'}:
             raise ValueError('extraction.engine должен быть rules или routerai')
+        if not isinstance(extraction.get('use_lr', True), bool):
+            raise ValueError('extraction.use_lr должен быть true или false')
         for key in ('model', 'base_url'):
             if key in extraction and not isinstance(extraction[key], str):
                 raise ValueError(f'extraction.{key} должен быть строкой')

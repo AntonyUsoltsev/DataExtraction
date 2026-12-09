@@ -1,0 +1,406 @@
+{
+  "format": "ontology-blind-review-v1",
+  "gold_sha256": "495a9bbef2a8ae71876a02fc67a7b753126d09e4bbb1f199e842b58f65016c33",
+  "ontology_sha256": "8fddbbd38fa9bffe3771660a72d2206e56e0895ca52ede37dfb9ec27631ea183",
+  "reviewer": "Антон Усольцев",
+  "date": "2026-12-08T17:41:26.334Z",
+  "pages": [
+    {
+      "url": "https://huggingface.co/openai-community/gpt2",
+      "sha256": "b061561ff77ea1709c76980d99b66777ba5e87d23bbcec84e1cdf8da44b3ede4",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "100000000",
+              "quote": "Model size\n0.1B params"
+            },
+            {
+              "value": "124000000",
+              "quote": "This is the smallest version of GPT-2, with 124M parameters."
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "text generation",
+              "quote": "You can use the raw model for text generation"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/rajpurkar/squad",
+      "sha256": "89a5116d272f48a05ef990b58d6afdc396be366c416f7a09536087b7643f7e21",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "98169",
+              "quote": "Number of rows:\n98,169"
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "en",
+              "quote": "Languages:\nEnglish"
+            }
+          ],
+          "note": ""
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "CC BY-SA 4.0 license",
+              "quote": "Licensing Information\nThe dataset is distributed under the CC BY-SA 4.0 license."
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "absent",
+          "entries": [
+            {
+              "value": "",
+              "quote": ""
+            }
+          ],
+          "note": "Supported Tasks and Leaderboards\nQuestion Answering."
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/uciml/iris",
+      "sha256": "06539c0a2e39a1ad2f161535f1699c29adadca976beec861b4ba498010767e75",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "150",
+              "quote": " 150.00 15 ... 1 150 Label Count "
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "absent",
+          "entries": [],
+          "note": "отсутствует упоминание языков"
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "CC0: Public Domain",
+              "quote": "License\nCC0: Public Domain"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "absent",
+          "entries": [
+            {
+              "value": "",
+              "quote": ""
+            }
+          ],
+          "note": "What have you used this dataset for?\n\nLearning 387\n\nResearch 77\n\nApplication 37\n\nLLM Fine-Tuning 20"
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+      "sha256": "c6334c2647b96275964f16c1a5d6239f3908e2f9333a37566e5f0cf490ae4cc5",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "4464",
+              "quote": "This dataset contains 4,464 records (responses"
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "Упоминания языка нет, но по примерам значений можно понять  что язык анлийский"
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "CC BY-SA 4.0",
+              "quote": "License\nCC BY-SA 4.0"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "What have you used this dataset for?\n\nLearning 42\n\nResearch 21\n\nApplication 5\n\nLLM Fine-Tuning 6"
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+      "sha256": "57d8b745dd52917740400970282c69cda96d7c7868005ee509818d906c8bf1fd",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "278780",
+              "quote": "Preset name Parameters Description\nmobilenet_v3_small_050_imagenet 278.78K Small MobileNet V3 model pre-trained on the ImageNet 1k dataset at a 224x224 resolution."
+            }
+          ],
+          "note": "Не найдено на странице"
+        },
+        "tasks": {
+          "status": "absent",
+          "entries": [
+            {
+              "value": "",
+              "quote": ""
+            }
+          ],
+          "note": "task\nImage Classification"
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+      "sha256": "565534982ef9f15f3d524c7bf2e7c8a324dcd4dae97e64971da8b8b9dae147c9",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "Не найдено на странице или неприменимо к модели"
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "task\nImage Classification\nImage Feature Vector"
+            }
+          ],
+          "note": "task\nImage Classification\nImage Feature Vector"
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/google/vit-base-patch16-224",
+      "sha256": "7372e9e044c087ebf5e47afa4ef023cc902a931230801e26d05c72041f74a710",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "86600000",
+              "quote": "Model size\n86.6M params"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "You can use the raw model for image classification"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/openai/whisper-small",
+      "sha256": "3658d702097deacd1e9e0bdbe3604a6b741d8b7d2620487b57c09d118c8fb4da",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "200000000",
+              "quote": "Model size\n0.2B params"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "recognition",
+              "quote": "Whisper is a pre-trained model for automatic speech recognition (ASR)"
+            },
+            {
+              "value": "recognition",
+              "quote": "Inference Providers\nNEW\nAutomatic Speech Recognition\nThis model isn't deployed by any Inference Provider."
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10",
+      "sha256": "c03854135b0a6fa79caecb151af2186e1d62ac661204356a2b18e89ff7fd1a88",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "60000",
+              "quote": "Number of rows:\n60,000"
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "en",
+              "quote": "Languages:\nEnglish"
+            }
+          ],
+          "note": ""
+        },
+        "licenses": {
+          "status": "absent",
+          "entries": [],
+          "note": "Licensing Information\n[More Information Needed]"
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "image-classification\n: The goal of this task is to classify a given image into one of 10 classes. The leaderboard is available\nhere"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/fancyzhx/ag_news",
+      "sha256": "36a06e4222f45cec60e7a14faa0cef9b40bafd93147163bb2e463c13d0a1252e",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "127600",
+              "quote": "Number of rows:\n127,600"
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "absent",
+          "entries": [],
+          "note": "Languages\nMore Information Needed"
+        },
+        "licenses": {
+          "status": "absent",
+          "entries": [],
+          "note": "Licensing Information\nMore Information Needed"
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "Character-level Convolutional Networks for Text Classification."
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/andrewmvd/heart-failure-clinical-data",
+      "sha256": "809fe6ff305d4e841ab56e2f5944303d746a4ea3bf4e2c710f81a65b2adc2ff5",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "status": "absent",
+          "entries": [],
+          "note": "Нет упомиминаня числа строк. На странице тоже не вдно но в талоице с инфой о датасете на вкладке Column можо увидеть что 299 записией"
+        },
+        "languages": {
+          "status": "absent",
+          "entries": [],
+          "note": "только числа"
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "Attribution 4.0 International (CC BY 4.0)",
+              "quote": "License\nAttribution 4.0 International (CC BY 4.0)"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "What have you used this dataset for?\n\nLearning 128\n\nResearch 77\n\nApplication 25\n\nLLM Fine-Tuning 4"
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/efficientnet/tensorFlow1/b0-classification/1",
+      "sha256": "047e089fa2ee55497859ba03146e3dec6b7815c3896dd891ef6e10dd3cb7e9f3",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "Нет или неприменимо"
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "task\nImage Classification\nImage Feature Vector"
+            }
+          ],
+          "note": ""
+        }
+      }
+    }
+  ]
+}

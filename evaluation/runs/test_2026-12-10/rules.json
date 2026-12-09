@@ -1,0 +1,1162 @@
+{
+  "split": "test",
+  "ontology_sha256": "8fddbbd38fa9bffe3771660a72d2206e56e0895ca52ede37dfb9ec27631ea183",
+  "test_protocol": {
+    "date": "2026-12-09",
+    "status": "annotations_confirmed_ready",
+    "method": {
+      "source_sha256": {
+        "evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evaluation/block_analysis.py": "dfd16715168f153983e37821934901f9c749c5a1b07c5901812071833a1df606",
+        "evaluation/dataset.py": "d5c4a95d39bc7c3de2fd66090feedd1f050666136852a544e3c13a1f9594e1c2",
+        "evaluation/evaluate.py": "24400c9ee872f6452475ee9ca29229ddfc9929b99ad8ab9ae90870485b6cde4e",
+        "evaluation/metrics.py": "f6cd61dbeea19f07faddb9dc150ae582acab454dbba3998ada61bf4613420e01",
+        "evaluation/protocol.py": "38b5f3c81f8378db303841b7a42fe710af65515dd2888f41efb5e2629a0c4b23",
+        "evaluation/report.py": "ad822fe1f6f43d1b7038fb923df2b1e83fb52477afc7331e1bad18d1aac18f01",
+        "evaluation/review.py": "8c63b353b223153597a0aad38056529ea040f981e6121e9b17679e2edaad6a60",
+        "evaluation/review_comparison.py": "0d2b75dcc08fe0443d46babc9c0eb061f078c33ad4a3c1af4ee9bb45b8e8abfe",
+        "evaluation/review_form.py": "39b09667bcf9fa81a6c5e1db2440b42540debbef44cb1c4d9f7effb6d50dba53",
+        "evaluation/runner.py": "87acaf6fa011556ae54b520af58356257dedbaf6ecd806a69c2acd200cdcc8a5",
+        "evaluation/value_canonicalizer.py": "5038cb744931e26779dc4750727591fa806e41d7d80ebb748c9f0402a9e8b831",
+        "ontology_population/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/audit_ontology.py": "fd612415fdd93a26a229646d6379623f4035b7bbf9057510758387f77f7867d9",
+        "ontology_population/configuration.py": "4e4b0cd2edf67cf37f87e2f035c4148af7829fb48a511c3939052af7b6a646bc",
+        "ontology_population/console.py": "f0d3e78233d4a1729a16d86c4751bd42eeb30895073028a3c4e6f99a79c6500a",
+        "ontology_population/evaluate.py": "94d50199a9abffdb695db5a078e8c14850e8b28317d98aee9205a8b2351af675",
+        "ontology_population/from_url.py": "c7dfd6b570819f4ffb54481a6debd5e5d691a649e041059dcb45579a8b014c5c",
+        "ontology_population/population_service.py": "01b7385e8187051a5f78212152e419cd7cd0201f5985b6f280d1aee7a5b30371",
+        "ontology_population/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/analysis/content_preprocessor.py": "3e9c7b748ac5e005e1225d6f979995474c4fa6197bfb766756ab28b34fcacdb6",
+        "ontology_population/analysis/default_page_analyzer.py": "9f8efbd604f893c2a71e7ceac814ef606364f9cab8b4158915d7ba385c542e75",
+        "ontology_population/analysis/html_block_extractor.py": "f73c269fac11c8c665be290da1a9528ba8b05b658647aadca515270488848fa4",
+        "ontology_population/analysis/html_utils.py": "675bd0174cf09387fec37dd04657d072de23115ffcbda4efa625332b6bb2d404",
+        "ontology_population/analysis/huggingface_page_analyzer.py": "8908559946d67842fb6ecb4cdfb5a7f2e6841e047cd2b45b275532abcf8d04cc",
+        "ontology_population/analysis/kaggle_page_analyzer.py": "e6dfb1b5ff8d3ace0647dbc344fcfb4a8b58ec05c403aed7a99909088b4a591b",
+        "ontology_population/analysis/page_analyzer.py": "9be4d7d9411948af913fe4c32b6bfefc117b09d39c319bfdf588cfdf6826916a",
+        "ontology_population/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/domain/models.py": "786b8c4e58671696dc4bc79337d3fb2265b7b50a94c1ef74ecd204a93713456f",
+        "ontology_population/extraction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/extraction/dataset_size_normalizer.py": "07bc592607e52292a9d546373e0376e292c92b71ffa08dc9aabdcd4e40117d8f",
+        "ontology_population/extraction/default_fact_extractor.py": "60598998106df649b551014179b8aa253b4b5ec61c7c84f3b8ca19738405a638",
+        "ontology_population/extraction/fact_extractor.py": "210315d429cfd0098824abf2600aae89fc96d297d6411a0aadf3d16525f62360",
+        "ontology_population/extraction/fact_normalizer.py": "359c9d3bb6cb9fa8d10d63d032c93dbfcd38b1bdc48802b054ca666e0639d2a5",
+        "ontology_population/extraction/fact_validator.py": "68f92cd12928985a12c4fd700aea603288d90e72eb817177d258c6296086da0b",
+        "ontology_population/extraction/huggingface_fact_extractor.py": "1f84c66689426d6ef795e7b60468974021c4ea6502f7987b51270995541dd423",
+        "ontology_population/extraction/kaggle_fact_extractor.py": "3631509d431fe8b037d739508f1f62838ef618901e45659909dcd0a12cf2e937",
+        "ontology_population/extraction/llm_fact_extractor.py": "475cd3e3dc984587e614743d4b6e964e8de55b84c2655e960d8374f4ec66515b",
+        "ontology_population/extraction/routerai_client.py": "a5c4c3265f784bde820aba77d2fedd5adcfa881fe305f8c14c4f2740890777e6",
+        "ontology_population/rdf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/rdf/repository.py": "cd8f135dc79f567fdb39a635d8f9cf97c2e3ffda96486b4c70a1f352a0242f56",
+        "main_content_detection/__init__.py": "bcbf3ea4b83680c86701eabe098e0ec21c75f3b6bcd3dfc60e512b696749175b",
+        "main_content_detection/analyzer.py": "0bfe7b694315b41be758c027a5f9d6d38f9c253e40d4390abbb0dd0dda25b6bf",
+        "main_content_detection/run_experiments.py": "3a258be4c654f38ad8402c330ce2c9a6f2197914fe4a343282142d233dbb541a",
+        "main_content_detection/methods/__init__.py": "8a975e2f6c16835f73dc7f6192d94521b341b7370d60b48a8fea7da9eef9547d",
+        "main_content_detection/methods/logistic_regression.py": "50feaa71efc56fe932406de4fe6c8b748f5ddccf7e87cd54bdecd3e11397a34c",
+        "main_content_detection/methods/readability.py": "70b0ddd77ccbf36cea63183109599842a6dbb11abbf5c088acb7be3d0a0f20e3",
+        "main_content_detection/methods/trafilatura.py": "0057b368ee4c9f04af85b037aee2ca5a90b2230bf2197d18b4f6915f14ac0207",
+        "main_content_detection/shared/__init__.py": "3f964ace0a520fd5e733f72c562fa9577bcc2eec395d0227c1b172a84f5e10b7",
+        "main_content_detection/shared/dataset.py": "9a97e447fa0f74777e0d35d51324d694b1f26b9299f40684f1f9219db00a31d3",
+        "main_content_detection/shared/evaluation.py": "8649e760cd9bea8639ce751765bfaf7ea29b9f7233e283c0b2d0cf0b90fd091c",
+        "main_content_detection/shared/extractor_protocol.py": "45df18d295afd46a1dbb4d211408af7409f2d78dcdd3234a95b08ffb86a955e4",
+        "main_content_detection/shared/features.py": "6a1c916d5c46f66518ef2489e473627ff4d9ac198c3f817e54b28bfa3605efdf",
+        "main_content_detection/shared/labels.py": "21e678e28b10cc9e755df54c723402f4257569580cb77078482c1ec11c539cb5",
+        "main_content_detection/shared/leaves.py": "4ea47694d64b8532b25e163993d237399d3f1ced93e4213db4695138726dc6d3",
+        "main_content_detection/tools/discover_labels.py": "c1b89a4492e5c95e926acd2d53065c5b56ebc8b60426e0a05edf723e4158694b"
+      },
+      "ontology_sha256": "8fddbbd38fa9bffe3771660a72d2206e56e0895ca52ede37dfb9ec27631ea183",
+      "lr_sha256": "2d8599d3870fc45a38ff9f470decb109b089733e8bbb3413da34d8f5704fa0b5",
+      "extraction": {
+        "engine": "routerai",
+        "model": "qwen/qwen3-30b-a3b-instruct-2507",
+        "base_url": "https://routerai.ru/api/v1",
+        "max_tokens": 2000,
+        "max_chars": 16000,
+        "max_blocks": 40,
+        "use_lr": true,
+        "max_block_chars": 2000
+      },
+      "profiles": {
+        "default": {
+          "kind": "unknown",
+          "render_js": false,
+          "content_selector": "main, article",
+          "title_selector": "h1"
+        },
+        "kaggle": {
+          "render_js": true,
+          "content_selector": "body",
+          "title_selector": "h1"
+        }
+      },
+      "extraction_policy": {
+        "dataset_size": "Extract the explicitly stated record/example count of THIS published resource. Prefer an explicit overall row counter over a count in the card description; otherwise use a clearly stated overall count. Exclude file/disk volume, column counts, histogram bounds and arithmetic sums. Preserve units, version/split and approximate bounds; if a single scope cannot be selected, omit the scalar field."
+      }
+    },
+    "method_sha256": "a5c297cd6bbc2e321c0fa09c809b52169b55a493c24be000ae61902a3b08202b",
+    "selection": [
+      {
+        "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+        "group": "distilbert-sst2"
+      },
+      {
+        "url": "https://huggingface.co/datasets/stanfordnlp/imdb",
+        "group": "imdb"
+      },
+      {
+        "url": "https://huggingface.co/microsoft/resnet-50",
+        "group": "resnet"
+      },
+      {
+        "url": "https://huggingface.co/EleutherAI/pythia-70m",
+        "group": "pythia"
+      },
+      {
+        "url": "https://huggingface.co/datasets/ylecun/mnist",
+        "group": "mnist"
+      },
+      {
+        "url": "https://huggingface.co/datasets/PolyAI/banking77",
+        "group": "banking77"
+      },
+      {
+        "url": "https://www.kaggle.com/datasets/uciml/mushroom-classification",
+        "group": "mushroom"
+      },
+      {
+        "url": "https://www.kaggle.com/datasets/zynicide/wine-reviews",
+        "group": "wine-reviews"
+      },
+      {
+        "url": "https://www.kaggle.com/datasets/heptapod/titanic",
+        "group": "titanic"
+      },
+      {
+        "url": "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1",
+        "group": "inception"
+      },
+      {
+        "url": "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1",
+        "group": "resnet"
+      },
+      {
+        "url": "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2",
+        "group": "universal-sentence-encoder"
+      }
+    ],
+    "selection_sha256": "15c8b8d2f804bc49c6c1efcfdf1aa0f9a1ea196b3306132ea629a3b162f80393",
+    "snapshot_sha256": {
+      "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english": "565d87127a4f9bb8fe90707635a2353c674625046bc71299f2ec4fcf0825dd32",
+      "https://huggingface.co/datasets/stanfordnlp/imdb": "2a0c84e4a0e9966bcd38909b62ce374e37be24360025022fea5cf92d3d50ddf9",
+      "https://huggingface.co/microsoft/resnet-50": "3d38ecb211233758593ea1851e498a1b27d20627feefa7bfb4a8a2ad8b46c1f4",
+      "https://huggingface.co/EleutherAI/pythia-70m": "830a3c1aa8d1af8ce084c37550dbed0fa10f33a461ae9c1fcef20a3ad12443c4",
+      "https://huggingface.co/datasets/ylecun/mnist": "2e5158682600b8827412e704fee8fa81af0f6579d2218c20d265f5d4e0510cee",
+      "https://huggingface.co/datasets/PolyAI/banking77": "6bec4a187561b67ce3627f82e57aa57e1ad6d950a03fd91521c24a5b348cdbdc",
+      "https://www.kaggle.com/datasets/uciml/mushroom-classification": "2c87408589a54837551662aa958f8a38b2ff03057383ab72e967999e73365005",
+      "https://www.kaggle.com/datasets/zynicide/wine-reviews": "10626bbee3aea48a1628d6c3136745f2832968b0bf34a752400b8c57a2bbd37f",
+      "https://www.kaggle.com/datasets/heptapod/titanic": "dfa52f3ddf5e639cb98ce24760f93c6087f68d222c5b37c10cdb429f3aeeaf9d",
+      "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1": "7245c198442e410e5948476cbe206196c0724507ca7cbc5d3f65139f2584fb73",
+      "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1": "54df781f75f05c16ea8d41209853fef975639df215cd49f23a8ebed06675b8d4",
+      "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2": "b144dc0433ff258c7d69f150b3f1170383d8d0056371057fa21b700a84072918"
+    },
+    "selection_basis": "Three resources per platform/type category; URLs selected before extraction results. No LLM results were used to select or reject pages.",
+    "exposure": "Candidate URLs were checked for availability, so discovery text was visible to the developer. This is a new-resource holdout, not a fully unseen dataset or an external expert study.",
+    "previous_method_sha256": "9f04a5cc5cbd13fc09f3ed976e8dbcbe3a709911f7d8b994b418d47ac47dc2d9",
+    "revision_reason": "Before any test annotations or extraction, added the same test guard to saved-response replay. No test extraction results were used; frozen snapshots and selection are unchanged.",
+    "category_counts": {
+      "huggingface_model": 3,
+      "huggingface_dataset": 3,
+      "kaggle_model": 3,
+      "kaggle_dataset": 3
+    },
+    "annotation_confirmation": {
+      "date": "2026-12-10",
+      "reviewer": "Anton U",
+      "source": "reviews/test_2026-12-10.json",
+      "test_fields": 35,
+      "test_positive_facts": 26,
+      "omitted": "Universal Sentence Encoder tasks remain unscored; no other field was dropped based on method limitations."
+    }
+  },
+  "lr_sha256": "2d8599d3870fc45a38ff9f470decb109b089733e8bbb3413da34d8f5704fa0b5",
+  "gold_sha256": "1473dadc50b54582ff3619b1c98e98c09dc78f393bf92008f80281f7f99746a5",
+  "snapshot_sha256": {
+    "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english": "565d87127a4f9bb8fe90707635a2353c674625046bc71299f2ec4fcf0825dd32",
+    "https://huggingface.co/datasets/stanfordnlp/imdb": "2a0c84e4a0e9966bcd38909b62ce374e37be24360025022fea5cf92d3d50ddf9",
+    "https://huggingface.co/microsoft/resnet-50": "3d38ecb211233758593ea1851e498a1b27d20627feefa7bfb4a8a2ad8b46c1f4",
+    "https://huggingface.co/EleutherAI/pythia-70m": "830a3c1aa8d1af8ce084c37550dbed0fa10f33a461ae9c1fcef20a3ad12443c4",
+    "https://huggingface.co/datasets/ylecun/mnist": "2e5158682600b8827412e704fee8fa81af0f6579d2218c20d265f5d4e0510cee",
+    "https://huggingface.co/datasets/PolyAI/banking77": "6bec4a187561b67ce3627f82e57aa57e1ad6d950a03fd91521c24a5b348cdbdc",
+    "https://www.kaggle.com/datasets/uciml/mushroom-classification": "2c87408589a54837551662aa958f8a38b2ff03057383ab72e967999e73365005",
+    "https://www.kaggle.com/datasets/zynicide/wine-reviews": "10626bbee3aea48a1628d6c3136745f2832968b0bf34a752400b8c57a2bbd37f",
+    "https://www.kaggle.com/datasets/heptapod/titanic": "dfa52f3ddf5e639cb98ce24760f93c6087f68d222c5b37c10cdb429f3aeeaf9d",
+    "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1": "7245c198442e410e5948476cbe206196c0724507ca7cbc5d3f65139f2584fb73",
+    "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1": "54df781f75f05c16ea8d41209853fef975639df215cd49f23a8ebed06675b8d4",
+    "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2": "b144dc0433ff258c7d69f150b3f1170383d8d0056371057fa21b700a84072918"
+  },
+  "lr_training": null,
+  "llm_pretraining_overlap": "unknown",
+  "extraction_policy": {
+    "dataset_size": "Extract the explicitly stated record/example count of THIS published resource. Prefer an explicit overall row counter over a count in the card description; otherwise use a clearly stated overall count. Exclude file/disk volume, column counts, histogram bounds and arithmetic sums. Preserve units, version/split and approximate bounds; if a single scope cannot be selected, omit the scalar field."
+  },
+  "profiles": {
+    "default": {
+      "kind": "unknown",
+      "render_js": false,
+      "content_selector": "main, article",
+      "title_selector": "h1"
+    },
+    "kaggle": {
+      "render_js": true,
+      "content_selector": "body",
+      "title_selector": "h1"
+    }
+  },
+  "source_sha256": {
+    "evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/block_analysis.py": "dfd16715168f153983e37821934901f9c749c5a1b07c5901812071833a1df606",
+    "evaluation/dataset.py": "d5c4a95d39bc7c3de2fd66090feedd1f050666136852a544e3c13a1f9594e1c2",
+    "evaluation/evaluate.py": "24400c9ee872f6452475ee9ca29229ddfc9929b99ad8ab9ae90870485b6cde4e",
+    "evaluation/metrics.py": "f6cd61dbeea19f07faddb9dc150ae582acab454dbba3998ada61bf4613420e01",
+    "evaluation/protocol.py": "38b5f3c81f8378db303841b7a42fe710af65515dd2888f41efb5e2629a0c4b23",
+    "evaluation/report.py": "ad822fe1f6f43d1b7038fb923df2b1e83fb52477afc7331e1bad18d1aac18f01",
+    "evaluation/review.py": "8c63b353b223153597a0aad38056529ea040f981e6121e9b17679e2edaad6a60",
+    "evaluation/review_comparison.py": "0d2b75dcc08fe0443d46babc9c0eb061f078c33ad4a3c1af4ee9bb45b8e8abfe",
+    "evaluation/review_form.py": "39b09667bcf9fa81a6c5e1db2440b42540debbef44cb1c4d9f7effb6d50dba53",
+    "evaluation/runner.py": "87acaf6fa011556ae54b520af58356257dedbaf6ecd806a69c2acd200cdcc8a5",
+    "evaluation/value_canonicalizer.py": "5038cb744931e26779dc4750727591fa806e41d7d80ebb748c9f0402a9e8b831",
+    "evaluation/templates/review.html": "1ed4db35d491849944b22c0b86180df39cda0873e56b55b50365fb7d4c8ed56e",
+    "evaluation/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/tests/test_benchmark.py": "0df54edd8d7d660bd798fbd0b276fd5976f0ef0da44c2c15acedb5b3f04519bd",
+    "evaluation/tests/test_evaluation_integrity.py": "f2e4a031c4960ae75e13d116b037195abc337237f23fad07faa2fcf631ecd800",
+    "evaluation/tests/test_protocol.py": "48786a2eff79a23551bf127c82a57f37926f55a0c2d37113dfe1851acfab604a",
+    "evaluation/tests/test_review_comparison.py": "5be180e159f129caf94a747b58fa5a8597dc6685e342a01530534c16dd57c41c",
+    "ontology_population/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ontology_population/audit_ontology.py": "fd612415fdd93a26a229646d6379623f4035b7bbf9057510758387f77f7867d9",
+    "ontology_population/configuration.py": "4e4b0cd2edf67cf37f87e2f035c4148af7829fb48a511c3939052af7b6a646bc",
+    "ontology_population/console.py": "f0d3e78233d4a1729a16d86c4751bd42eeb30895073028a3c4e6f99a79c6500a",
+    "ontology_population/evaluate.py": "94d50199a9abffdb695db5a078e8c14850e8b28317d98aee9205a8b2351af675",
+    "ontology_population/from_url.py": "c7dfd6b570819f4ffb54481a6debd5e5d691a649e041059dcb45579a8b014c5c",
+    "ontology_population/population_service.py": "01b7385e8187051a5f78212152e419cd7cd0201f5985b6f280d1aee7a5b30371",
+    "ontology_population/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ontology_population/analysis/content_preprocessor.py": "3e9c7b748ac5e005e1225d6f979995474c4fa6197bfb766756ab28b34fcacdb6",
+    "ontology_population/analysis/default_page_analyzer.py": "9f8efbd604f893c2a71e7ceac814ef606364f9cab8b4158915d7ba385c542e75",
+    "ontology_population/analysis/html_block_extractor.py": "f73c269fac11c8c665be290da1a9528ba8b05b658647aadca515270488848fa4",
+    "ontology_population/analysis/html_utils.py": "675bd0174cf09387fec37dd04657d072de23115ffcbda4efa625332b6bb2d404",
+    "ontology_population/analysis/huggingface_page_analyzer.py": "8908559946d67842fb6ecb4cdfb5a7f2e6841e047cd2b45b275532abcf8d04cc",
+    "ontology_population/analysis/kaggle_page_analyzer.py": "e6dfb1b5ff8d3ace0647dbc344fcfb4a8b58ec05c403aed7a99909088b4a591b",
+    "ontology_population/analysis/page_analyzer.py": "9be4d7d9411948af913fe4c32b6bfefc117b09d39c319bfdf588cfdf6826916a",
+    "ontology_population/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ontology_population/domain/models.py": "786b8c4e58671696dc4bc79337d3fb2265b7b50a94c1ef74ecd204a93713456f",
+    "ontology_population/extraction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ontology_population/extraction/dataset_size_normalizer.py": "07bc592607e52292a9d546373e0376e292c92b71ffa08dc9aabdcd4e40117d8f",
+    "ontology_population/extraction/default_fact_extractor.py": "60598998106df649b551014179b8aa253b4b5ec61c7c84f3b8ca19738405a638",
+    "ontology_population/extraction/fact_extractor.py": "210315d429cfd0098824abf2600aae89fc96d297d6411a0aadf3d16525f62360",
+    "ontology_population/extraction/fact_normalizer.py": "359c9d3bb6cb9fa8d10d63d032c93dbfcd38b1bdc48802b054ca666e0639d2a5",
+    "ontology_population/extraction/fact_validator.py": "68f92cd12928985a12c4fd700aea603288d90e72eb817177d258c6296086da0b",
+    "ontology_population/extraction/huggingface_fact_extractor.py": "1f84c66689426d6ef795e7b60468974021c4ea6502f7987b51270995541dd423",
+    "ontology_population/extraction/kaggle_fact_extractor.py": "3631509d431fe8b037d739508f1f62838ef618901e45659909dcd0a12cf2e937",
+    "ontology_population/extraction/llm_fact_extractor.py": "475cd3e3dc984587e614743d4b6e964e8de55b84c2655e960d8374f4ec66515b",
+    "ontology_population/extraction/routerai_client.py": "a5c4c3265f784bde820aba77d2fedd5adcfa881fe305f8c14c4f2740890777e6",
+    "ontology_population/rdf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ontology_population/rdf/repository.py": "cd8f135dc79f567fdb39a635d8f9cf97c2e3ffda96486b4c70a1f352a0242f56",
+    "ontology_population/tests/test_block_preparation.py": "9b6636d6f9cf5eb581c8191af752e8cbdbe7c57b69082e69ab141e37cbae9f64",
+    "ontology_population/tests/test_fact_validation.py": "0d0dc9f47a883d065c1e4718da58a871e4e636d676de3212ee861f0c17423faa",
+    "ontology_population/tests/test_kaggle_models.py": "ff208f5d3a055cccfeebce21794e888685d0484dbe204406626c84ac8df0fdf1",
+    "ontology_population/tests/test_routerai_client.py": "db5492497d01579dc0d7e5edc3a7f5cc4ac9be37908d8d6f25cf235e20fa849a",
+    "ontology_population/tests/test_workflow.py": "d03ec759992f0f899e67351b0b2987cbdf81431f13030c3fbb99150e842d4a26",
+    "main_content_detection/__init__.py": "bcbf3ea4b83680c86701eabe098e0ec21c75f3b6bcd3dfc60e512b696749175b",
+    "main_content_detection/analyzer.py": "0bfe7b694315b41be758c027a5f9d6d38f9c253e40d4390abbb0dd0dda25b6bf",
+    "main_content_detection/run_experiments.py": "3a258be4c654f38ad8402c330ce2c9a6f2197914fe4a343282142d233dbb541a",
+    "main_content_detection/methods/__init__.py": "8a975e2f6c16835f73dc7f6192d94521b341b7370d60b48a8fea7da9eef9547d",
+    "main_content_detection/methods/logistic_regression.py": "50feaa71efc56fe932406de4fe6c8b748f5ddccf7e87cd54bdecd3e11397a34c",
+    "main_content_detection/methods/readability.py": "70b0ddd77ccbf36cea63183109599842a6dbb11abbf5c088acb7be3d0a0f20e3",
+    "main_content_detection/methods/trafilatura.py": "0057b368ee4c9f04af85b037aee2ca5a90b2230bf2197d18b4f6915f14ac0207",
+    "main_content_detection/shared/__init__.py": "3f964ace0a520fd5e733f72c562fa9577bcc2eec395d0227c1b172a84f5e10b7",
+    "main_content_detection/shared/dataset.py": "9a97e447fa0f74777e0d35d51324d694b1f26b9299f40684f1f9219db00a31d3",
+    "main_content_detection/shared/evaluation.py": "8649e760cd9bea8639ce751765bfaf7ea29b9f7233e283c0b2d0cf0b90fd091c",
+    "main_content_detection/shared/extractor_protocol.py": "45df18d295afd46a1dbb4d211408af7409f2d78dcdd3234a95b08ffb86a955e4",
+    "main_content_detection/shared/features.py": "6a1c916d5c46f66518ef2489e473627ff4d9ac198c3f817e54b28bfa3605efdf",
+    "main_content_detection/shared/labels.py": "21e678e28b10cc9e755df54c723402f4257569580cb77078482c1ec11c539cb5",
+    "main_content_detection/shared/leaves.py": "4ea47694d64b8532b25e163993d237399d3f1ced93e4213db4695138726dc6d3",
+    "main_content_detection/tools/discover_labels.py": "c1b89a4492e5c95e926acd2d53065c5b56ebc8b60426e0a05edf723e4158694b"
+  },
+  "settings": {
+    "model": "qwen/qwen3-30b-a3b-instruct-2507",
+    "base_url": "https://routerai.ru/api/v1",
+    "max_tokens": 2000,
+    "max_chars": 16000,
+    "max_blocks": 40,
+    "use_lr": true,
+    "max_block_chars": 2000
+  },
+  "versions": {
+    "scikit-learn": "1.8.0",
+    "openai": "3.41.0",
+    "rdflib": "7.2.1"
+  },
+  "results": {
+    "rules": {
+      "predictions": {
+        "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english": {
+          "values": {
+            "name": "DistilBERT base uncased finetuned SST-2",
+            "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+          },
+          "rdf_values": {
+            "name": [
+              "DistilBERT base uncased finetuned SST-2"
+            ],
+            "description": [],
+            "url": [
+              "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.00029960001120343804,
+          "added_triples": 6,
+          "evidence": {
+            "name": [
+              {
+                "value": "DistilBERT base uncased finetuned SST-2",
+                "quote": "DistilBERT base uncased finetuned SST-2",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+                "quote": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+                "section": "URL",
+                "selector": ""
+              }
+            ]
+          }
+        },
+        "https://huggingface.co/datasets/stanfordnlp/imdb": {
+          "values": {
+            "name": "imdb",
+            "url": "https://huggingface.co/datasets/stanfordnlp/imdb",
+            "description": "Large Movie Review Dataset. This is a dataset for binary sentiment classification containing substantially more data than previous benchmark datasets. We provide a set of 25,000 highly polar movie reviews for training, and 25,000 for testing. There is additional unlabeled data for use as well."
+          },
+          "rdf_values": {
+            "name": [
+              "imdb"
+            ],
+            "description": [
+              "Large Movie Review Dataset. This is a dataset for binary sentiment classification containing substantially more data than previous benchmark datasets. We provide a set of 25,000 highly polar movie reviews for training, and 25,000 for testing. There is additional unlabeled data for use as well."
+            ],
+            "url": [
+              "https://huggingface.co/datasets/stanfordnlp/imdb"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.0003418999840505421,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "imdb",
+                "quote": "imdb",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/datasets/stanfordnlp/imdb",
+                "quote": "https://huggingface.co/datasets/stanfordnlp/imdb",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Large Movie Review Dataset. This is a dataset for binary sentiment classification containing substantially more data than previous benchmark datasets. We provide a set of 25,000 highly polar movie reviews for training, and 25,000 for testing. There is additional unlabeled data for use as well.",
+                "quote": "Large Movie Review Dataset. This is a dataset for binary sentiment classification containing substantially more data than previous benchmark datasets. We provide a set of 25,000 highly polar movie reviews for training, and 25,000 for testing. There is additional unlabeled data for use as well.",
+                "section": "dataset summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://huggingface.co/microsoft/resnet-50": {
+          "values": {
+            "name": "ResNet-50 v1.5",
+            "url": "https://huggingface.co/microsoft/resnet-50",
+            "description": "ResNet model pre-trained on ImageNet-1k at resolution 224x224. It was introduced in the paper Deep Residual Learning for Image Recognition by He et al."
+          },
+          "rdf_values": {
+            "name": [
+              "ResNet-50 v1.5"
+            ],
+            "description": [
+              "ResNet model pre-trained on ImageNet-1k at resolution 224x224. It was introduced in the paper Deep Residual Learning for Image Recognition by He et al."
+            ],
+            "url": [
+              "https://huggingface.co/microsoft/resnet-50"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.0006228999700397253,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "ResNet-50 v1.5",
+                "quote": "ResNet-50 v1.5",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/microsoft/resnet-50",
+                "quote": "https://huggingface.co/microsoft/resnet-50",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "ResNet model pre-trained on ImageNet-1k at resolution 224x224. It was introduced in the paper Deep Residual Learning for Image Recognition by He et al.",
+                "quote": "ResNet model pre-trained on ImageNet-1k at resolution 224x224. It was introduced in the paper Deep Residual Learning for Image Recognition by He et al.",
+                "section": "resnet-50 v1.5",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://huggingface.co/EleutherAI/pythia-70m": {
+          "values": {
+            "name": "Pythia-70M",
+            "url": "https://huggingface.co/EleutherAI/pythia-70m"
+          },
+          "rdf_values": {
+            "name": [
+              "Pythia-70M"
+            ],
+            "description": [],
+            "url": [
+              "https://huggingface.co/EleutherAI/pythia-70m"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.00025350000942125916,
+          "added_triples": 6,
+          "evidence": {
+            "name": [
+              {
+                "value": "Pythia-70M",
+                "quote": "Pythia-70M",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/EleutherAI/pythia-70m",
+                "quote": "https://huggingface.co/EleutherAI/pythia-70m",
+                "section": "URL",
+                "selector": ""
+              }
+            ]
+          }
+        },
+        "https://huggingface.co/datasets/ylecun/mnist": {
+          "values": {
+            "name": "MNIST",
+            "url": "https://huggingface.co/datasets/ylecun/mnist",
+            "description": "The MNIST dataset consists of 70,000 28x28 black-and-white images of handwritten digits extracted from two NIST databases. There are 60,000 images in the training dataset and 10,000 images in the validation dataset, one class per digit so a total of 10 classes, with 7,000 images (6,000 train images and 1,000 test images) per class. Half of the image were drawn by Census Bureau employees and the other half by high school students (this split is evenly distributed in the training and testing sets).",
+            "languages": [
+              "en"
+            ],
+            "licenses": [
+              "mit"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "MNIST"
+            ],
+            "description": [
+              "The MNIST dataset consists of 70,000 28x28 black-and-white images of handwritten digits extracted from two NIST databases. There are 60,000 images in the training dataset and 10,000 images in the validation dataset, one class per digit so a total of 10 classes, with 7,000 images (6,000 train images and 1,000 test images) per class. Half of the image were drawn by Census Bureau employees and the other half by high school students (this split is evenly distributed in the training and testing sets)."
+            ],
+            "url": [
+              "https://huggingface.co/datasets/ylecun/mnist"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#английский"
+            ],
+            "licenses": [
+              "mit"
+            ],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.0010501000215299428,
+          "added_triples": 9,
+          "evidence": {
+            "name": [
+              {
+                "value": "MNIST",
+                "quote": "MNIST",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/datasets/ylecun/mnist",
+                "quote": "https://huggingface.co/datasets/ylecun/mnist",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "The MNIST dataset consists of 70,000 28x28 black-and-white images of handwritten digits extracted from two NIST databases. There are 60,000 images in the training dataset and 10,000 images in the validation dataset, one class per digit so a total of 10 classes, with 7,000 images (6,000 train images and 1,000 test images) per class. Half of the image were drawn by Census Bureau employees and the other half by high school students (this split is evenly distributed in the training and testing sets).",
+                "quote": "The MNIST dataset consists of 70,000 28x28 black-and-white images of handwritten digits extracted from two NIST databases. There are 60,000 images in the training dataset and 10,000 images in the validation dataset, one class per digit so a total of 10 classes, with 7,000 images (6,000 train images and 1,000 test images) per class. Half of the image were drawn by Census Bureau employees and the other half by high school students (this split is evenly distributed in the training and testing sets).",
+                "section": "dataset summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ],
+            "languages": [
+              {
+                "value": "en",
+                "quote": "English",
+                "section": "languages",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(2)"
+              }
+            ],
+            "licenses": [
+              {
+                "value": "mit",
+                "quote": "MIT",
+                "section": "licensing information",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(15)"
+              }
+            ]
+          }
+        },
+        "https://huggingface.co/datasets/PolyAI/banking77": {
+          "values": {
+            "name": "BANKING77",
+            "url": "https://huggingface.co/datasets/PolyAI/banking77",
+            "description": "Dataset composed of online banking queries annotated with their corresponding intents.",
+            "languages": [
+              "en"
+            ],
+            "tasks": [
+              "intent classification, intent detection"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "BANKING77"
+            ],
+            "description": [
+              "Dataset composed of online banking queries annotated with their corresponding intents."
+            ],
+            "url": [
+              "https://huggingface.co/datasets/PolyAI/banking77"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#английский"
+            ],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [
+            "Нет точного соответствия в онтологическом словаре: tasks = intent classification, intent detection; не внесено"
+          ],
+          "resource_context": {},
+          "seconds": 0.00032759999157860875,
+          "added_triples": 8,
+          "evidence": {
+            "name": [
+              {
+                "value": "BANKING77",
+                "quote": "BANKING77",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/datasets/PolyAI/banking77",
+                "quote": "https://huggingface.co/datasets/PolyAI/banking77",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Dataset composed of online banking queries annotated with their corresponding intents.",
+                "quote": "Dataset composed of online banking queries annotated with their corresponding intents.",
+                "section": "dataset summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ],
+            "tasks": [
+              {
+                "value": "intent classification, intent detection",
+                "quote": "Intent classification, intent detection",
+                "section": "supported tasks and leaderboards",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(3)"
+              }
+            ],
+            "languages": [
+              {
+                "value": "en",
+                "quote": "English",
+                "section": "languages",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(4)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/datasets/uciml/mushroom-classification": {
+          "values": {
+            "name": "Mushroom Classification",
+            "url": "https://www.kaggle.com/datasets/uciml/mushroom-classification"
+          },
+          "rdf_values": {
+            "name": [
+              "Mushroom Classification"
+            ],
+            "description": [],
+            "url": [
+              "https://www.kaggle.com/datasets/uciml/mushroom-classification"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.00029280001763254404,
+          "added_triples": 6,
+          "evidence": {
+            "name": [
+              {
+                "value": "Mushroom Classification",
+                "quote": "Mushroom Classification",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/datasets/uciml/mushroom-classification",
+                "quote": "https://www.kaggle.com/datasets/uciml/mushroom-classification",
+                "section": "URL",
+                "selector": ""
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/datasets/zynicide/wine-reviews": {
+          "values": {
+            "name": "Wine Reviews",
+            "url": "https://www.kaggle.com/datasets/zynicide/wine-reviews"
+          },
+          "rdf_values": {
+            "name": [
+              "Wine Reviews"
+            ],
+            "description": [],
+            "url": [
+              "https://www.kaggle.com/datasets/zynicide/wine-reviews"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.0002807999844662845,
+          "added_triples": 6,
+          "evidence": {
+            "name": [
+              {
+                "value": "Wine Reviews",
+                "quote": "Wine Reviews",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/datasets/zynicide/wine-reviews",
+                "quote": "https://www.kaggle.com/datasets/zynicide/wine-reviews",
+                "section": "URL",
+                "selector": ""
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/datasets/heptapod/titanic": {
+          "values": {
+            "name": "Titanic",
+            "url": "https://www.kaggle.com/datasets/heptapod/titanic",
+            "description": "This is the original data from Titanic competition plus some changes that I applied to it to be better suited for binary logistic regression:"
+          },
+          "rdf_values": {
+            "name": [
+              "Titanic"
+            ],
+            "description": [
+              "This is the original data from Titanic competition plus some changes that I applied to it to be better suited for binary logistic regression:"
+            ],
+            "url": [
+              "https://www.kaggle.com/datasets/heptapod/titanic"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.0002628000220283866,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "Titanic",
+                "quote": "Titanic",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/datasets/heptapod/titanic",
+                "quote": "https://www.kaggle.com/datasets/heptapod/titanic",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "This is the original data from Titanic competition plus some changes that I applied to it to be better suited for binary logistic regression:",
+                "quote": "This is the original data from Titanic competition plus some changes that I applied to it to be better suited for binary logistic regression:",
+                "section": "dataset summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1": {
+          "values": {
+            "name": "inception_v3",
+            "url": "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1",
+            "description": "Imagenet (ILSVRC-2012-CLS) classification with Inception V3."
+          },
+          "rdf_values": {
+            "name": [
+              "inception_v3"
+            ],
+            "description": [
+              "Imagenet (ILSVRC-2012-CLS) classification with Inception V3."
+            ],
+            "url": [
+              "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {
+            "level": "variation",
+            "framework": "tensorFlow2",
+            "variation": "classification",
+            "version": "1"
+          },
+          "seconds": 0.00033220002660527825,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "inception_v3",
+                "quote": "inception_v3",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1",
+                "quote": "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Imagenet (ILSVRC-2012-CLS) classification with Inception V3.",
+                "quote": "Imagenet (ILSVRC-2012-CLS) classification with Inception V3.",
+                "section": "model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1": {
+          "values": {
+            "name": "resnet_v2",
+            "url": "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1",
+            "description": "Imagenet (ILSVRC-2012-CLS) classification with ResNet V2 50."
+          },
+          "rdf_values": {
+            "name": [
+              "resnet_v2"
+            ],
+            "description": [
+              "Imagenet (ILSVRC-2012-CLS) classification with ResNet V2 50."
+            ],
+            "url": [
+              "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {
+            "level": "variation",
+            "framework": "tensorFlow2",
+            "variation": "50-classification",
+            "version": "1"
+          },
+          "seconds": 0.00038790004327893257,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "resnet_v2",
+                "quote": "resnet_v2",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1",
+                "quote": "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Imagenet (ILSVRC-2012-CLS) classification with ResNet V2 50.",
+                "quote": "Imagenet (ILSVRC-2012-CLS) classification with ResNet V2 50.",
+                "section": "model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2": {
+          "values": {
+            "name": "universal-sentence-encoder",
+            "url": "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2",
+            "description": "Encoder of greater-than-word length text trained on a variety of data."
+          },
+          "rdf_values": {
+            "name": [
+              "universal-sentence-encoder"
+            ],
+            "description": [
+              "Encoder of greater-than-word length text trained on a variety of data."
+            ],
+            "url": [
+              "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "existing_values_excluded": {},
+          "warnings": [],
+          "resource_context": {
+            "level": "variation",
+            "framework": "tensorFlow1",
+            "variation": "universal-sentence-encoder",
+            "version": "2"
+          },
+          "seconds": 0.0003000000142492354,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "universal-sentence-encoder",
+                "quote": "universal-sentence-encoder",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2",
+                "quote": "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Encoder of greater-than-word length text trained on a variety of data.",
+                "quote": "Encoder of greater-than-word length text trained on a variety of data.",
+                "section": "model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        }
+      },
+      "extraction": {
+        "pages": 12,
+        "errors": [],
+        "by_field": {
+          "parameters": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "tasks": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 11,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dataset_size": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "languages": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "licenses": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333333333333333
+          }
+        },
+        "micro": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 23,
+          "precision": 0.75,
+          "recall": 0.11538461538461539,
+          "f1": 0.2
+        },
+        "annotation_coverage": {
+          "parameters": {
+            "annotated_pages": 6,
+            "positive_pages": 3,
+            "negative_pages": 3,
+            "gold_facts": 3
+          },
+          "tasks": {
+            "annotated_pages": 11,
+            "positive_pages": 11,
+            "negative_pages": 0,
+            "gold_facts": 11
+          },
+          "dataset_size": {
+            "annotated_pages": 6,
+            "positive_pages": 4,
+            "negative_pages": 2,
+            "gold_facts": 4
+          },
+          "languages": {
+            "annotated_pages": 6,
+            "positive_pages": 3,
+            "negative_pages": 3,
+            "gold_facts": 3
+          },
+          "licenses": {
+            "annotated_pages": 6,
+            "positive_pages": 5,
+            "negative_pages": 1,
+            "gold_facts": 5
+          }
+        },
+        "macro_field_f1": 0.22666666666666666,
+        "provisional": false,
+        "complete": true
+      },
+      "rdf": {
+        "pages": 12,
+        "errors": [],
+        "by_field": {
+          "parameters": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "tasks": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 11,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dataset_size": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "languages": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "licenses": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333333333333333
+          }
+        },
+        "micro": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 23,
+          "precision": 1.0,
+          "recall": 0.11538461538461539,
+          "f1": 0.20689655172413793
+        },
+        "annotation_coverage": {
+          "parameters": {
+            "annotated_pages": 6,
+            "positive_pages": 3,
+            "negative_pages": 3,
+            "gold_facts": 3
+          },
+          "tasks": {
+            "annotated_pages": 11,
+            "positive_pages": 11,
+            "negative_pages": 0,
+            "gold_facts": 11
+          },
+          "dataset_size": {
+            "annotated_pages": 6,
+            "positive_pages": 4,
+            "negative_pages": 2,
+            "gold_facts": 4
+          },
+          "languages": {
+            "annotated_pages": 6,
+            "positive_pages": 3,
+            "negative_pages": 3,
+            "gold_facts": 3
+          },
+          "licenses": {
+            "annotated_pages": 6,
+            "positive_pages": 5,
+            "negative_pages": 1,
+            "gold_facts": 5
+          }
+        },
+        "macro_field_f1": 0.22666666666666666,
+        "provisional": false,
+        "complete": true
+      },
+      "settings": {
+        "engine": "rules",
+        "model": "qwen/qwen3-30b-a3b-instruct-2507",
+        "base_url": "https://routerai.ru/api/v1",
+        "max_tokens": 2000,
+        "max_chars": 16000,
+        "max_blocks": 40,
+        "use_lr": true,
+        "max_block_chars": 2000
+      }
+    }
+  }
+}

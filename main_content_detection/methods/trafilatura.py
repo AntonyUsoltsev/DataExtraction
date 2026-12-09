@@ -6,10 +6,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from shared.dataset import PageRecord
-from shared.evaluation import MethodResult
-from shared.extractor_protocol import labels_from_extracted_text
-from shared.leaves import leaf_texts_and_labels
+from ..shared.dataset import PageRecord
+from ..shared.evaluation import MethodResult
+from ..shared.extractor_protocol import labels_from_extracted_text
+from ..shared.leaves import leaf_texts_and_labels
 
 METHOD_NAME = "Trafilatura"
 

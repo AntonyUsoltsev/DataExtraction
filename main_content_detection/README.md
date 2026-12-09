@@ -2,7 +2,7 @@
 
 Бинарная классификация текстовых листьев DOM: **основной контент / шаблон (boilerplate)**.
 
-Для применения прежнего метода к отдельной странице добавлен `analyzer.py`: `python analyzer.py --train` сохраняет модель, `python analyzer.py --url https://huggingface.co/ai-forever/ruRoberta-large` печатает выделенный текст. Используются те же признаки и LR, что в эксперименте. Сквозное наполнение онтологии по URL — в `../ontology_population/from_url.py`.
+`analyzer.py --train` сохраняет LR-модель; `analyzer.py --url URL` печатает выделенный текст. Для вызова из Python используется `main_content_detection.analyzer.analyze(html, model_path)`. Сквозное наполнение онтологии по URL запускается через `ontology_population/from_url.py`.
 
 ## Связь с page_block_classifier
 

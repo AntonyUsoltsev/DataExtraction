@@ -1,4 +1,3 @@
-"""Извлечение предметных сведений из текстовых блоков."""
 import re
 from decimal import Decimal
 
@@ -11,6 +10,8 @@ LICENSES = FactNormalizer.LICENSES
 
 
 class DefaultFactExtractor:
+    """Извлекает поддержанные сведения из разделов и текстовых шаблонов страницы."""
+
     def _extract_fields(self, page: AnalyzedPage) -> ResourceFacts:
         dataset = page.kind == 'dataset'
         name = self.resource_name(page)
@@ -84,7 +85,6 @@ class DefaultFactExtractor:
         return {'description': description, 'overview': description, 'описание': description}
 
     def extract(self, page: AnalyzedPage) -> ResourceFacts:
-        # Общие названия разделов приводим к уже поддерживаемым правилам.
         aliases = self.section_aliases(page)
         blocks = [ContentBlock(aliases.get(b.section, b.section), b.text, b.is_paragraph, b.selector)
                   for b in page.blocks]

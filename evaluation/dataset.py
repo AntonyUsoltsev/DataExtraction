@@ -1,23 +1,28 @@
-"""Сохранённые HTML-снимки и эталонная разметка."""
 import base64
 import hashlib
 import json
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
 
 class BenchmarkDataset:
-    def __init__(self, path):
+    """Загружает эталон и HTML-снимки, проверяет разбиение, хеши и подтверждающие цитаты."""
+
+    def __init__(self, path, snapshots_path=None):
         self.path = Path(path)
         self.data = json.loads(self.path.read_text(encoding='utf-8-sig'))
-        self.cache_path = self.path.with_name('snapshots.json')
+        self.cache_path = Path(snapshots_path) if snapshots_path else self.path.with_name('snapshots.json')
         self.snapshots = json.loads(self.cache_path.read_text(encoding='utf-8')) if self.cache_path.exists() else {}
         pages = self.data['pages']
-        urls = [p['url'] for p in pages]
+        urls = [(parts.netloc.casefold(), parts.path.rstrip('/'), parts.query)
+                for p in pages for parts in [urlsplit(p['url'])]]
         if len(set(urls)) != len(urls):
-            raise ValueError('Один URL встречается в benchmark несколько раз')
+            raise ValueError('Один URL или его вариант встречается в benchmark несколько раз')
         groups = {}
+        hashes = {}
         for page in pages:
             if page['split'] not in {'dev', 'test'} or type(page.get('reviewed')) is not bool:
                 raise ValueError('Нужны split dev/test и reviewed true/false')
@@ -25,6 +30,11 @@ class BenchmarkDataset:
             if group in groups and groups[group] != page['split']:
                 raise ValueError('Одна группа ресурсов попала и в dev, и в test')
             groups[group] = page['split']
+            digest = page.get('sha256')
+            if digest:
+                if digest in hashes and hashes[digest] != page['split']:
+                    raise ValueError('Одинаковый HTML попал и в dev, и в test')
+                hashes[digest] = page['split']
 
     def select(self, split, allow_draft=False):
         pages = [p for p in self.data['pages'] if p['split'] == split]
@@ -64,16 +74,48 @@ class BenchmarkDataset:
                     raise ValueError(f'{page["url"]}: нет подтверждающей цитаты для {field}={value}')
         return raw
 
-    def capture(self, analyzer):
+    @staticmethod
+    def _save_json(path, data):
+        temporary = path.with_suffix(path.suffix + '.tmp')
+        temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temporary.replace(path)
+
+    def _link_snapshot(self, page, digest):
+        protocol = self.data.get('test_protocol')
+        if protocol and page['split'] == 'test':
+            hashes = protocol.setdefault('snapshot_sha256', {})
+            if page['url'] in hashes and hashes[page['url']] != digest:
+                raise ValueError('Снимок test отличается от зафиксированного протокола')
+            hashes[page['url']] = digest
+        page['sha256'] = digest
+        page['reviewed'] = False
+        self._save_json(self.path, self.data)
+
+    def capture(self, analyzer, split=None):
         for page in self.data['pages']:
-            if page['url'] in self.snapshots:
+            if split is not None and page['split'] != split:
                 continue
-            loaded = analyzer.analyze(page['url'])
-            raw = loaded.html if isinstance(loaded.html, bytes) else loaded.html.encode('utf-8')
-            self.snapshots[page['url']] = {'sha256': hashlib.sha256(raw).hexdigest(),
-                                           'html_base64': base64.b64encode(raw).decode()}
-            self.cache_path.write_text(json.dumps(self.snapshots, ensure_ascii=False), encoding='utf-8')
-        print('Снимки сохранены. Их SHA256 нужно связать с проверенной разметкой в gold.json.')
+            if page['url'] in self.snapshots:
+                if not page.get('sha256') and not page['fields']:
+                    entry = self.snapshots[page['url']]
+                    raw = base64.b64decode(entry['html_base64'], validate=True)
+                    if hashlib.sha256(raw).hexdigest() != entry['sha256']:
+                        raise ValueError('Повреждён существующий снимок')
+                    self._link_snapshot(page, entry['sha256'])
+                continue
+            print(f'HTML: {page["url"]}', flush=True)
+            resolved_url, html = analyzer.load_html(page['url'])
+            raw = html if isinstance(html, bytes) else html.encode('utf-8')
+            digest = hashlib.sha256(raw).hexdigest()
+            if page.get('sha256') and page['sha256'] != digest:
+                raise ValueError('Новый HTML отличается от размеченного снимка; старая разметка не переносится автоматически')
+            if not page.get('sha256') and page['fields']:
+                raise ValueError('Сначала свяжите существующую разметку со снимком вручную; автоматически связываются только пустые страницы')
+            self.snapshots[page['url']] = {'sha256': digest, 'html_base64': base64.b64encode(raw).decode(),
+                'captured_at': datetime.now(timezone.utc).isoformat(), 'resolved_url': resolved_url}
+            self._save_json(self.cache_path, self.snapshots)
+            self._link_snapshot(page, digest)
+        print('Снимки сохранены. Новые страницы связаны с SHA256; значения полей и ручная проверка не заполнены.')
 
     def extraction_schema(self, repository, kind):
         """Общая постановка benchmark; эталонные значения в запрос не попадают."""

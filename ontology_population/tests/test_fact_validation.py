@@ -1,10 +1,8 @@
 """Регрессии по ошибкам реального прогона; без сети и расходов API."""
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ontology_population.domain.models import AnalyzedPage, ContentBlock
 from ontology_population.extraction.fact_validator import FactValidator
 from ontology_population.extraction.llm_fact_extractor import LlmFactExtractor
@@ -51,14 +49,14 @@ class FactValidationTests(unittest.TestCase):
         self.assertEqual(wrong.tasks, [])
 
     def test_benchmarks_and_unrelated_quotes_are_not_tasks(self):
-        for value in ['AIME25', 'GPQA-Diamond', 'LiveCodeBench v6', 'machine learning', 'reasoning', 'text generation']:
+        cases = [(value, 'Evaluated on AIME25 with reasoning effort 50.') for value in
+                 ['AIME25', 'GPQA-Diamond', 'LiveCodeBench v6', 'machine learning', 'reasoning', 'text generation']]
+        cases.append(('question answering', 'Question answering.'))
+        for value, quote in cases:
             with self.subTest(value=value):
-                f = self.extract('tasks', value, 'Evaluated on AIME25 with reasoning effort 50.')
+                f = self.extract('tasks', value, quote)
                 self.assertEqual(f.tasks, [])
                 self.assertTrue(f.warnings)
-
-    def test_task_without_equivalent_is_not_replaced_by_broad_nlp(self):
-        self.assertEqual(self.extract('tasks', 'question answering', 'Question answering.').tasks, [])
 
     def test_size_keeps_units_and_separates_features(self):
         quote = 'This dataset contains 4,464 records (responses) and 13 features.'
@@ -75,6 +73,47 @@ class FactValidationTests(unittest.TestCase):
         self.assertIsNone(self.extract('dataset_size', '100,000+', quote, 'SQuAD 2.0').dataset_size)
         f = self.extract('dataset_size', '10 records', 'The train split contains 10 records.', 'train')
         self.assertEqual(f.dataset_size, 'train: 10 records')
+
+    def test_size_normalizes_label_order_grouping_and_image_dimensions(self):
+        for value, quote, expected in [
+            ('916 rows', 'Number of rows: 916', '916 rows'),
+            ('9,160 rows', 'Rows: 9160', '9160 rows'),
+            ('916', 'Rows: 916', '916 rows'),
+            ('916 images', 'There are 916 28x28 grayscale images and 13 columns.', '916 images'),
+            ('916000 records', 'The dataset has 916K records.', '916000 records'),
+            ('916 records', 'There are about 916 records.', 'about 916 records')]:
+            with self.subTest(value=value, quote=quote):
+                facts = self.extract('dataset_size', value, quote)
+                self.assertEqual(facts.dataset_size, expected)
+                self.assertEqual(facts.evidence['dataset_size'][0].quote, quote)
+
+    def test_size_rejects_wrong_number_unit_bounds_and_ambiguous_values(self):
+        for value, quote in [
+            ('916 rows', 'Number of rows: 9160'),
+            ('916 records', 'There are 916 images.'),
+            ('916+ rows', 'There are 916 rows.'),
+            ('916 records and 731 records', 'There are 916 records and 731 records.'),
+            ('150 records', 'There are 1,50 records.'),
+            ('916 rows', 'There are -916 rows.'),
+            ('13 features', 'There are 916 records and 13 features.')]:
+            with self.subTest(value=value, quote=quote):
+                self.assertIsNone(self.extract('dataset_size', value, quote).dataset_size)
+
+    def test_decisions_preserve_accepted_rejected_and_conflicting_candidates(self):
+        schema = self.repo.extraction_schema('dataset')
+        blocks = [ContentBlock('', 'Rows: 916. Rows: 731. MIT', True)]
+        items = [{'field': 'licenses', 'value': 'MIT', 'quote': 'MIT', 'block_id': 'b0'},
+                 {'field': 'languages', 'value': 'en', 'quote': 'English', 'block_id': 'b0'},
+                 {'field': 'dataset_size', 'value': '916 rows', 'quote': 'Rows: 916', 'block_id': 'b0'},
+                 {'field': 'dataset_size', 'value': '731 rows', 'quote': 'Rows: 731', 'block_id': 'b0'}]
+        facts = self.validator.parse_result(self.page, schema, blocks, {'facts': items})
+        self.assertEqual([d.candidate for d in facts.decisions], items)
+        self.assertEqual([d.status for d in facts.decisions], ['accepted', 'rejected', 'rejected', 'rejected'])
+        self.assertEqual(facts.decisions[0].normalized_value, 'mit')
+        self.assertIn('цитата', facts.decisions[1].reason)
+        self.assertTrue(all('конфликт' in d.reason for d in facts.decisions[2:]))
+        self.assertNotIn('decisions', facts.values())
+        self.assertIsNone(facts.dataset_size)
 
     def test_false_citation_and_unknown_property(self):
         schema = self.repo.extraction_schema('dataset')

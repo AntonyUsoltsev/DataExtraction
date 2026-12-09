@@ -4,14 +4,19 @@ from dataclasses import dataclass, field
 
 @dataclass
 class ContentBlock:
+    """Текстовый блок с контекстом раздела и CSS-путём к источнику."""
+
     section: str
     text: str
     is_paragraph: bool
     selector: str = ''
+    is_metadata: bool = False
 
 
 @dataclass
 class FieldEvidence:
+    """Точный фрагмент блока, подтверждающий значение свойства."""
+
     value: str | int
     block: ContentBlock
     start: int
@@ -29,6 +34,8 @@ class FieldEvidence:
 
 @dataclass
 class AnalyzedPage:
+    """HTML, тип ресурса и блоки страницы до извлечения предметных фактов."""
+
     url: str
     kind: str
     title: str
@@ -41,7 +48,20 @@ class AnalyzedPage:
 
 
 @dataclass
+class CandidateDecision:
+    """Исходный кандидат LLM и результат его локальной проверки."""
+
+    candidate: object
+    status: str = 'rejected'
+    reason: str = ''
+    normalized_value: str | int | None = None
+    block: ContentBlock | None = None
+
+
+@dataclass
 class ResourceFacts:
+    """Извлечённые сведения о ресурсе с доказательствами, предупреждениями и диагностикой."""
+
     url: str
     kind: str
     name: str
@@ -54,6 +74,7 @@ class ResourceFacts:
     evidence: dict[str, list[FieldEvidence]] = field(default_factory=dict)
     source_sha256: str = ''
     dataset_size: str | None = None
+    decisions: list[CandidateDecision] = field(default_factory=list)
 
     def add_evidence(self, name: str, value: str | int, block: ContentBlock,
                      start: int = 0, end: int | None = None, origin: str = 'html') -> None:

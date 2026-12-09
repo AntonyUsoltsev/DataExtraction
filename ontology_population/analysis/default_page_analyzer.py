@@ -1,20 +1,17 @@
-"""Анализ HTML: общая загрузка и отдельные классы правил сайтов."""
 from pathlib import Path
 import hashlib
-import sys
 from urllib.parse import urlparse
 
 import requests
 
 from ..domain.models import AnalyzedPage, ContentBlock
-
-# Подключение существующего анализатора с его абсолютными импортами.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'main_content_detection'))
-from analyzer import analyze, DEFAULT_MODEL
-from shared.labels import LABEL_CONTENT
+from .html_utils import css_selector
+from main_content_detection.analyzer import analyze, DEFAULT_MODEL
+from main_content_detection.shared.labels import LABEL_CONTENT
 
 
 class DefaultPageAnalyzer:
+    """Загружает страницу и собирает блоки, отобранные LR, с их источниками в DOM."""
     def __init__(self, model_path=DEFAULT_MODEL, profile=None):
         self.model_path = Path(model_path)
         self.profile = dict(profile or {})
@@ -27,12 +24,17 @@ class DefaultPageAnalyzer:
         return parsed._replace(fragment='').geturl(), 'unknown'
 
     def analyze(self, url):
+        url, html = self.load_html(url)
+        return self.analyze_html(url, html)
+
+    def load_html(self, url):
+        """Загружает HTML без LR, отбора блоков и извлечения сведений."""
         url, _ = self.parse_url(url)
         profile = self.profile
         if not profile.get('render_js', False):
             response = requests.get(url, timeout=30)
             response.raise_for_status()
-            return self.analyze_html(url, response.content)
+            return url, response.content
         try:
             from playwright.sync_api import sync_playwright
         except ImportError as error:
@@ -52,16 +54,7 @@ class DefaultPageAnalyzer:
                 final_url = tab.url
             finally:
                 browser.close()
-        return self.analyze_html(final_url, html)
-
-    @staticmethod
-    def _selector(tag) -> str:
-        parts = []
-        while tag is not None and tag.name != '[document]':
-            position = len(tag.find_previous_siblings(tag.name)) + 1
-            parts.append(f'{tag.name}:nth-of-type({position})')
-            tag = tag.parent
-        return ' > '.join(reversed(parts))
+        return final_url, html
 
     def analyze_html(self, url, html):
         url, kind = self.parse_url(url)
@@ -96,12 +89,12 @@ class DefaultPageAnalyzer:
             selected = sum(len(str(node).strip()) for node in nodes if labels[id(node)] == LABEL_CONTENT)
             if total and selected / total >= 0.5:
                 text = ' '.join(' '.join(str(node) for node in nodes).split())
-                blocks.append(ContentBlock(section, text, tag.name in {'p', 'div'}, self._selector(tag)))
+                blocks.append(ContentBlock(section, text, tag.name in {'p', 'div'}, css_selector(tag)))
         title_text = title.get_text(' ', strip=True)
         blocks = self.filter_blocks(blocks, title_text)
         raw = html if isinstance(html, bytes) else html.encode('utf-8')
         return AnalyzedPage(url, kind, title_text, blocks,
-                            ContentBlock('Title', title_text, False, self._selector(title)),
+                            ContentBlock('Title', title_text, False, css_selector(title)),
                             html, hashlib.sha256(raw).hexdigest())
 
     def filter_blocks(self, blocks, title):

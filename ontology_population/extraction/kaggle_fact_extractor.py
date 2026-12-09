@@ -1,10 +1,11 @@
-"""Правила извлечения Kaggle."""
 from dataclasses import replace
 
 from .default_fact_extractor import DefaultFactExtractor
 
 
 class KaggleFactExtractor(DefaultFactExtractor):
+    """Нормализует разделы Kaggle перед общим извлечением по правилам."""
+
     def extract(self, page):
         if page.kind == 'model':
             # Метаданные «Yes» и «Apache 2.0» не являются описанием модели.

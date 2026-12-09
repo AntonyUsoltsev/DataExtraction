@@ -1,6 +1,6 @@
 {
   "annotation_scope": "Supported ontology fields only. An omitted field is NOT evaluated; [] means a reviewed absence of a representable target value. Size examples target the cited record count, not file volume. Descriptions require separate manual assessment.",
-  "status": "Draft curated by Codex from frozen page text; human review required before reporting final metrics.",
+  "status": "Draft after human annotation and a revised dataset-size criterion; unresolved fields still require adjudication. Historical reference is preserved under versions/.",
   "pages": [
     {
       "url": "https://huggingface.co/openai-community/gpt2",
@@ -70,12 +70,12 @@
         },
         "dataset_size": {
           "values": [
-            "SQuAD 1.1: 100,000+ question-answer pairs"
+            "98,169 rows"
           ],
           "evidence": [
             {
-              "value": "SQuAD 1.1: 100,000+ question-answer pairs",
-              "quote": "SQuAD 1.1 contains 100,000+ question-answer pairs on 500+ articles."
+              "value": "98,169 rows",
+              "quote": "Number of rows: 98,169"
             }
           ]
         },
@@ -91,10 +91,11 @@
         "reviewer": "Codex",
         "kind": "self-audit of draft annotations",
         "date": "2026-12-03",
-        "status": "checked_against_frozen_html",
+        "status": "previous_self_audit_requires_reconciliation",
         "notes": "Количество в описании относится к SQuAD 1.1 и приблизительно: 100,000+. Другие числа относятся к объёму на диске и отдельным split. Question Answering присутствует в источнике; tasks=[] означает отсутствие точного соответствия в целевой онтологии, а не отсутствие реальной задачи.",
         "human_review_required": true
-      }
+      },
+      "review_notes": " 2026-12-09: after human review, dataset size is the explicit total row count of this published resource. Preserve older claims in the source; they are not interchangeable totals."
     },
     {
       "url": "https://www.kaggle.com/datasets/uciml/iris",
@@ -300,6 +301,265 @@
         "notes": "Выбранные вариация и версия сверены с блоком Model Variations. В About Variation общее число параметров не указано. Число слоёв и параметры соседнего preset не являются доказательством. Оба провайдера относятся к одному семейству и остаются в dev.",
         "human_review_required": true
       }
+    },
+    {
+      "url": "https://huggingface.co/google/vit-base-patch16-224",
+      "group": "vit",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "values": [
+            86600000
+          ],
+          "evidence": [
+            {
+              "value": 86600000,
+              "quote": "Model size 86.6M params"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "You can use the raw model for image classification."
+            }
+          ]
+        }
+      },
+      "reviewed": false,
+      "sha256": "7372e9e044c087ebf5e47afa4ef023cc902a931230801e26d05c72041f74a710",
+      "review_notes": "Parameter count is the published rounded Safetensors badge (86.6M), normalized as reported, not an independently measured exact tensor count. It lies outside the model card; do not mark it absent just because the current scope misses it. Training image counts and class counts are not parameters.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "checked_against_frozen_html",
+        "human_review_required": true
+      }
+    },
+    {
+      "url": "https://huggingface.co/openai/whisper-small",
+      "group": "whisper",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "values": [
+            244000000
+          ],
+          "evidence": [
+            {
+              "value": 244000000,
+              "quote": "small 244 M ✓ ✓"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "recognition"
+          ],
+          "evidence": [
+            {
+              "value": "recognition",
+              "quote": "Whisper is a pre-trained model for automatic speech recognition (ASR) and speech translation."
+            }
+          ]
+        }
+      },
+      "reviewed": false,
+      "sha256": "3658d702097deacd1e9e0bdbe3604a6b741d8b7d2620487b57c09d118c8fb4da",
+      "review_notes": "Use the small row of the Size/Parameters table, selected by the URL. Other rows describe other checkpoints. Prefer this explicit row over the coarser 0.2B badge. Recognition represents ASR in the supported ontology; speech translation has no exact supported task. Classification mentioned only as an unevaluated fine-tuning possibility is not a task of this checkpoint.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "checked_against_frozen_html",
+        "human_review_required": true
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10",
+      "group": "cifar10",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "60,000 rows"
+          ],
+          "evidence": [
+            {
+              "value": "60,000 rows",
+              "quote": "Number of rows: 60,000"
+            }
+          ]
+        },
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "Languages English"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "The goal of this task is to classify a given image into one of 10 classes."
+            }
+          ]
+        },
+        "licenses": {
+          "values": [],
+          "evidence": [],
+          "note": "License metadata says unknown and the licensing section is a placeholder, not a declared license."
+        }
+      },
+      "reviewed": false,
+      "sha256": "c03854135b0a6fa79caecb151af2186e1d62ac661204356a2b18e89ff7fd1a88",
+      "review_notes": "60,000 is explicitly the total image count; 6,000 per class and train/test counts are not alternative totals. Size is normalized to quantity and unit, excluding image dimensions. Language English is explicitly declared by the card despite the image modality. 2026-12-09: after human review, dataset size is the explicit total row count of this published resource. Preserve older claims in the source; they are not interchangeable totals.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "previous_self_audit_requires_reconciliation",
+        "human_review_required": true
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/fancyzhx/ag_news",
+      "group": "ag-news",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "127,600 rows"
+          ],
+          "evidence": [
+            {
+              "value": "127,600 rows",
+              "quote": "Number of rows: 127,600"
+            }
+          ]
+        },
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "Languages: English"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "text classification"
+          ],
+          "evidence": [
+            {
+              "value": "text classification",
+              "quote": "It is used as a text classification benchmark"
+            }
+          ]
+        },
+        "licenses": {
+          "values": [],
+          "evidence": [],
+          "note": "License metadata is unknown; Licensing Information says More Information Needed. Neither is a license."
+        }
+      },
+      "reviewed": false,
+      "sha256": "36a06e4222f45cec60e7a14faa0cef9b40bafd93147163bb2e463c13d0a1252e",
+      "review_notes": "Exact row count and language are visible page metadata outside the dataset card. The million-article AG corpus is a parent source, not this derived AG News dataset. The 128k viewer summary is rounded; use the explicit 127,600 total without summing splits. Omit parent-corpus uses such as clustering from tasks of the derived dataset.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "checked_against_frozen_html",
+        "human_review_required": true
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/andrewmvd/heart-failure-clinical-data",
+      "group": "heart-failure-clinical",
+      "split": "dev",
+      "fields": {
+        "licenses": {
+          "values": [
+            "cc-by-4.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc-by-4.0",
+              "quote": "CC BY 4.0"
+            }
+          ]
+        },
+        "dataset_size": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total patient/record count in the saved rendered HTML. Do not infer the familiar 299 from prior knowledge or sum histogram bins; 12 features, 13 columns and file bytes are not record counts."
+        },
+        "languages": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit statement of dataset language; English prose and column names alone do not establish it."
+        }
+      },
+      "reviewed": false,
+      "sha256": "809fe6ff305d4e841ab56e2f5944303d746a4ea3bf4e2c710f81a65b2adc2ff5",
+      "review_notes": "Mortality prediction is stated, but classification versus regression/forecasting is not explicit: tasks is intentionally unannotated. Related notebook titles are not task evidence for this dataset. Dataset license is CC BY 4.0; splash artwork attribution is separate.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "checked_against_frozen_html",
+        "human_review_required": true
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/efficientnet/tensorFlow1/b0-classification/1",
+      "group": "efficientnet",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total parameter count in About Variation for the selected checkpoint."
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Imagenet (ILSVRC-2012-CLS) classification with EfficientNet-B0."
+            }
+          ]
+        }
+      },
+      "reviewed": false,
+      "sha256": "047e089fa2ee55497859ba03146e3dec6b7815c3896dd891ef6e10dd3cb7e9f3",
+      "review_notes": "Selected TensorFlow1 b0-classification version 1. Do not copy model sizes from other variations or external knowledge. The model license is outside the supported dataset-license property.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "checked_against_frozen_html",
+        "human_review_required": true
+      }
     }
   ],
   "annotation_policy": {
@@ -307,14 +567,30 @@
     "source": "Размечайте сохранённый HTML с указанным SHA256. Цитата должна подтверждать значение именно этого ресурса. Для вариации Kaggle проверяйте раздел About Variation и выбранные framework/variation/version.",
     "states": "У размеченного поля перечислите все правильные значения. values=[] означает проверенное отсутствие значения в целевой области. Неоднозначное, неприменимое или ещё не проверенное поле пропустите и поясните в review_notes. Не кодируйте неизвестное пустым списком.",
     "tasks": "Выбирайте наиболее конкретную поддержанную задачу онтологии. Названия бенчмарков задачами не являются. Для Question Answering точного соответствия нет: не подменяйте его общей обработкой языка. Классификация изображений соответствует общей classification, а не text classification.",
-    "parameters": "Только явно указанное общее число параметров выбранной модели. Исключайте активные параметры, базовые и соседние модели, число слоёв и классов. Не выводите количество из имени вариации. Подтверждённое большое число остаётся в эталоне извлечения, даже если xsd:int мешает записи в RDF.",
-    "size": "В пилоте оцениваем указанное в цитате количество записей. Сохраняйте единицы, приблизительность, версию или split. Размер файла и число признаков не являются альтернативными ответами в этой разметке. Несколько неоднозначных областей одного скалярного поля пропускайте с пояснением.",
+    "parameters": "Только явно указанное общее число параметров выбранной модели. Исключайте активные параметры, базовые и соседние модели, число слоёв и классов. Не выводите количество из имени вариации. Подтверждённое большое число остаётся в эталоне извлечения, даже если xsd:int мешает записи в RDF. Normalize published K/M/B counts as reported; a rounded badge is not a separately measured exact count. Prefer an explicit selected-checkpoint count over a coarser family/badge approximation; document the choice.",
+    "size": "Оцениваем явно указанное количество записей опубликованного ресурса. Приоритет: явный общий счётчик строк, затем однозначное общее количество в описании. Сохраняйте единицы, приблизительность, версию или split. Размер файла, границы значений столбца и число признаков не являются числом записей. Не вычисляйте суммы. Если общее количество не указано и нельзя выбрать одну область, пропустите поле с пояснением.",
     "normalization": "Известные лицензии записывайте единым идентификатором, языки — en/ru, синонимы задач — одним понятием онтологии. Дубликаты не учитывайте. В цитате сохраняйте оригинальное написание.",
     "descriptions": "Описание не входит в exact-match F1. Вручную проверяйте принадлежность ресурсу, подтверждение содержания источником и содержательность: меню, лицензия и Yes/No не заменяют описание модели.",
     "review": "Перед reviewed=true проверьте правильность и полноту каждого поля. Проверяйте цитаты на сохранённом снимке: живой сайт может измениться. Укажите проверившего и дату в review_notes. Не настраивайте реализацию по test.",
-    "limits": "Восемь страниц — пилот, а не представительный итоговый тест. Обе модели Kaggle принадлежат одному семейству и остаются в dev. Для test нужны другие семейства моделей."
+    "limits": "14 pages: 12 dev (three per site/resource category), two test. This remains a small draft pilot. MobileNet variations share one dev group; EfficientNet is a separate family. The test corpus has not been expanded or used for tuning."
   },
   "extraction_policy": {
-    "dataset_size": "For this benchmark extract the explicitly stated record/example count, not file or disk volume and not column count. Prefer a summary/overview/directory description over split tables; preserve its version/split and approximate bounds. Do not sum splits or derive totals arithmetically. If no single count can be selected under this priority, omit the scalar field."
+    "dataset_size": "Extract the explicitly stated record/example count of THIS published resource. Prefer an explicit overall row counter over a count in the card description; otherwise use a clearly stated overall count. Exclude file/disk volume, column counts, histogram bounds and arithmetic sums. Preserve units, version/split and approximate bounds; if a single scope cannot be selected, omit the scalar field."
+  },
+  "reference_revision": {
+    "date": "2026-12-09",
+    "previous_sha256": "495a9bbef2a8ae71876a02fc67a7b753126d09e4bbb1f199e842b58f65016c33",
+    "human_review": "reviews/dev_2026-12-09.json",
+    "decision": "Use the explicit total record count of the published resource; criterion confirmed by Anton Usoltsev in chat. Individual unresolved annotations are not automatically accepted.",
+    "changed_fields": [
+      {
+        "group": "squad",
+        "field": "dataset_size"
+      },
+      {
+        "group": "cifar10",
+        "field": "dataset_size"
+      }
+    ]
   }
 }

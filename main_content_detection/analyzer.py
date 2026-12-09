@@ -1,5 +1,8 @@
-"""Сохранение прежней LR-модели и выделение контента новой HTML-страницы."""
+"""Обучение LR и выделение содержательных листьев DOM."""
 import argparse
+import hashlib
+import sys
+from importlib.metadata import version
 from pathlib import Path
 
 import joblib
@@ -9,10 +12,13 @@ from bs4 import BeautifulSoup
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from methods.logistic_regression import _build_xy_for_page
-from shared.dataset import load_pages, make_test_ids
-from shared.features import FEATURE_DIM, extract_leaf_features
-from shared.labels import LABEL_CONTENT
+if __package__ in {None, ''}:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from main_content_detection.methods.logistic_regression import _build_xy_for_page
+from main_content_detection.shared.dataset import load_pages, make_test_ids
+from main_content_detection.shared.features import FEATURE_DIM, extract_leaf_features
+from main_content_detection.shared.labels import LABEL_CONTENT
 
 DEFAULT_MODEL = Path(__file__).with_name('content_model.joblib')
 
@@ -20,7 +26,8 @@ DEFAULT_MODEL = Path(__file__).with_name('content_model.joblib')
 def train(model_path=DEFAULT_MODEL, max_pages=500):
     pages = load_pages(max_pages, seed=42)
     test_ids = make_test_ids(pages, test_fraction=0.2)
-    samples = [_build_xy_for_page(p['labeled_html'])[:2] for p in pages if p['page_id'] not in test_ids]
+    train_pages = [p for p in pages if p['page_id'] not in test_ids]
+    samples = [_build_xy_for_page(p['labeled_html'])[:2] for p in train_pages]
     samples = [(x, y) for x, y in samples if len(y)]
     if not samples:
         raise ValueError('Нет размеченных обучающих примеров')
@@ -29,8 +36,17 @@ def train(model_path=DEFAULT_MODEL, max_pages=500):
     scaler = StandardScaler()
     classifier = LogisticRegression(max_iter=200, class_weight='balanced', solver='lbfgs')
     classifier.fit(scaler.fit_transform(x), y)
-    joblib.dump({'scaler': scaler, 'classifier': classifier, 'feature_dim': FEATURE_DIM}, model_path)
-    print(f'Сохранена прежняя LR-модель: {model_path}; обучающих листьев: {len(y)}')
+    training = {'dataset': 'williambrach/html-boilerplate-labeled', 'revision': None,
+                'seed': 42, 'max_pages': max_pages, 'test_fraction': 0.2,
+                'scikit-learn': version('scikit-learn'),
+                'pages': [{'page_id': p['page_id'], 'source': p['source'],
+                           'split': 'test' if p['page_id'] in test_ids else 'train',
+                           'html_sha256': hashlib.sha256(p['html'].encode('utf-8')).hexdigest(),
+                           'labeled_html_sha256': hashlib.sha256(p['labeled_html'].encode('utf-8')).hexdigest()}
+                          for p in pages]}
+    joblib.dump({'scaler': scaler, 'classifier': classifier, 'feature_dim': FEATURE_DIM,
+                 'training': training}, model_path)
+    print(f'Сохранена LR-модель: {model_path}; обучающих листьев: {len(y)}')
 
 
 def analyze(html, model_path=DEFAULT_MODEL):

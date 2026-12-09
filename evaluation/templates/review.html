@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Проверка разметки</title>
+<style>
+body { margin: 24px; color: #202630; background: #f5f6f8; font: 16px/1.5 system-ui, sans-serif; }
+header, section, details { background: white; border: 1px solid #d5dbe3; padding: 18px; border-radius: 8px; margin-bottom: 16px; }
+h1 { margin-top: 0; font-size: 24px; } h2 { font-size: 19px; }
+label { display: block; margin: 8px 0; } input, select, textarea, button { font: inherit; padding: 7px; }
+input, textarea { box-sizing: border-box; width: 100%; } textarea { min-height: 65px; }
+button { cursor: pointer; margin: 4px; } select { max-width: 100%; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toolbar label { flex: 1; min-width: 180px; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#source { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 78vh; overflow-y: auto; font: 14px/1.6 system-ui, sans-serif; }
+.field { border-top: 1px solid #d5dbe3; padding: 12px 0; }
+.entry { border-left: 3px solid #b5c5df; padding-left: 12px; margin-top: 12px; }
+.muted { color: #526174; font-size: 14px; } #message { color: #9c2c14; white-space: pre-wrap; }
+#url { overflow-wrap: anywhere; } ul { padding-left: 24px; }
+@media (max-width: 900px) { .columns { grid-template-columns: 1fr; } }
+</style>
+<header>
+  <h1>Проверка разметки по сохранённым страницам</h1>
+  <p>Прочитайте источник и заполните поля самостоятельно. Эталонные ответы и результаты модели здесь отсутствуют.
+    Форма работает без сети. Ссылки внутри исходной страницы показаны как текст.</p>
+  <p>Здесь только поля количественной оценки. Название, URL и свободное описание в эту форму не входят.</p>
+  <p>Укажите все подтверждённые значения поля. Если значение не найдено, выберите «Нет подтверждённого значения»;
+    если смысл спорный или свойство неприменимо, выберите «Нужен разбор» и поясните. Незавершённое поле оставьте непроверенным.</p>
+  <p class="muted">Встроенное сохранение браузером не используется. Перед закрытием скачайте JSON; его можно загрузить обратно и продолжить.</p>
+  <div class="toolbar">
+    <label>Проверяющий <input id="reviewer" placeholder="Имя и фамилия"></label>
+    <button id="download">Скачать разметку JSON</button>
+    <label>Продолжить из JSON <input id="upload" type="file" accept="application/json,.json"></label>
+  </div>
+  <div id="message" role="status"></div>
+</header>
+<details><summary>Правила разметки</summary><div id="policy"></div></details>
+<div class="toolbar">
+  <button id="previous">Предыдущая</button><select id="pages" aria-label="Страница"></select><button id="next">Следующая</button>
+  <span id="progress"></span>
+</div>
+<h2 id="url"></h2><p id="hash" class="muted"></p>
+<div class="columns">
+  <section><h2>Сохранённый источник</h2><p class="muted">Это весь доступный текст снимка, до LR и отбора блоков. Для поиска используйте Ctrl+F. Таблицы читаются построчно.</p><div id="source"></div></section>
+  <section><h2>Ваша разметка</h2><div id="fields"></div></section>
+</div>
+<script>
+const corpus = /* REVIEW_DATA */;
+const labels = {parameters: 'Число параметров', dataset_size: 'Размер датасета (количество записей)',
+  languages: 'Языки содержимого датасета', licenses: 'Лицензии датасета', tasks: 'Задачи'};
+const hints = {
+  parameters: 'Нужно одно общее число параметров выбранной модели. Предпочтите явно указанное число грубо округлённому счётчику. Не переносите параметры соседней модели или вариации. Если несколько утверждений нельзя согласовать, выберите «Нужен разбор».',
+  dataset_size: 'Укажите количество с единицами (например, rows или images). Общий счётчик строк имеет приоритет перед количеством из описания. Границы гистограммы и число признаков не показывают число записей. Сохраняйте версию или split, если количество относится к ним.',
+  tasks: 'Выберите наиболее конкретную задачу из словаря. Общая классификация подходит для изображений и таблиц; для текстов есть классификация текста. Теги ML-задач и назначение ресурса учитываются, а голосование «для чего использовали датасет» не задаёт перечень задач.',
+  languages: 'Учитывайте явные языковые метаданные страницы. Сам по себе английский текст описания не доказывает язык содержимого датасета.'
+};
+let index = 0;
+let dirty = false;
+let annotations = corpus.pages.map(page => ({url: page.url, sha256: page.sha256, split: page.split,
+  fields: Object.fromEntries(page.fields.map(field => [field.name, {status: 'pending', entries: [], note: ''}]))}));
+const byId = id => document.getElementById(id);
+const normalized = text => text.replace(/\s+/gu, ' ').trim();
+function node(tag, text, parent) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (parent) parent.append(element);
+  return element;
+}
+function changed() { dirty = true; }
+function render() {
+  const page = corpus.pages[index];
+  byId('pages').value = index;
+  byId('url').textContent = page.url;
+  byId('hash').textContent = `Снимок SHA256: ${page.sha256}`;
+  byId('source').textContent = page.text;
+  byId('source').scrollTop = 0;
+  byId('fields').replaceChildren();
+  const done = annotations.filter(p => Object.values(p.fields).every(f => f.status !== 'pending')).length;
+  byId('progress').textContent = `Заполнено страниц: ${done} из ${corpus.pages.length}`;
+  byId('previous').disabled = index === 0;
+  byId('next').disabled = index === corpus.pages.length - 1;
+  for (const field of page.fields) renderField(field);
+}
+function renderField(field) {
+  const record = annotations[index].fields[field.name];
+  const box = node('div', undefined, byId('fields')); box.className = 'field';
+  node('h3', labels[field.name] || field.name, box);
+  if (hints[field.name]) { const hint = node('p', hints[field.name], box); hint.className = 'muted'; }
+  const state = node('select', undefined, box);
+  state.setAttribute('aria-label', `Состояние: ${labels[field.name]}`);
+  for (const [value, text] of [['pending', 'Не проверено'], ['present', 'Значения найдены'],
+    ['absent', 'Нет подтверждённого значения'], ['uncertain', 'Нужен разбор / неприменимо']]) {
+    const option = node('option', text, state); option.value = value;
+  }
+  state.value = record.status;
+  state.onchange = () => { record.status = state.value; changed(); render(); };
+  if (record.status === 'present') {
+    if (!record.entries.length) record.entries.push({value: '', quote: ''});
+    record.entries.forEach((entry, entryIndex) => {
+      const row = node('div', undefined, box); row.className = 'entry';
+      const valueLabel = node('label', 'Значение', row);
+      const value = node(field.choices.length ? 'select' : 'input', undefined, valueLabel);
+      if (field.choices.length) {
+        const empty = node('option', 'Выберите значение', value); empty.value = '';
+        for (const choice of field.choices) {
+          const label = field.choice_labels?.[choice];
+          const opt = node('option', label && label !== choice ? `${label} (${choice})` : choice, value);
+          opt.value = choice;
+        }
+      }
+      value.value = entry.value;
+      value.oninput = () => { entry.value = value.value; changed(); };
+      const quoteLabel = node('label', 'Точная цитата из источника', row);
+      const quote = node('textarea', undefined, quoteLabel); quote.value = entry.quote;
+      quote.oninput = () => { entry.quote = quote.value; changed(); };
+      const remove = node('button', 'Удалить значение', row);
+      remove.onclick = () => { record.entries.splice(entryIndex, 1); changed(); render(); };
+    });
+    const add = node('button', 'Добавить значение', box);
+    add.onclick = () => { record.entries.push({value: '', quote: ''}); changed(); render(); };
+  }
+  const noteLabel = node('label', 'Пояснение (обязательно для отсутствия и спорного случая)', box);
+  const note = node('textarea', undefined, noteLabel); note.value = record.note;
+  note.oninput = () => { record.note = note.value; changed(); };
+}
+function exportReview() {
+  const reviewer = byId('reviewer').value.trim();
+  if (!reviewer) throw new Error('Укажите проверяющего.');
+  for (let i = 0; i < annotations.length; i++) {
+    for (const [name, field] of Object.entries(annotations[i].fields)) {
+      const prefix = `Страница ${i + 1}, ${labels[name]}: `;
+      const choices = corpus.pages[i].fields.find(f => f.name === name).choices;
+      if (['absent', 'uncertain'].includes(field.status) && !field.note.trim()) throw new Error(prefix + 'нужно пояснение.');
+      if (field.status !== 'present') continue;
+      if (!field.entries.length) throw new Error(prefix + 'добавьте значение и цитату.');
+      if (['parameters', 'dataset_size'].includes(name)) {
+        const values = field.entries.map(e => e.value.trim().replace(/^0+(?=\d)/u, ''));
+        if (new Set(values).size > 1) throw new Error(prefix + 'выберите одно значение или отметьте «Нужен разбор».');
+      }
+      for (const entry of field.entries) {
+        if (!entry.value.trim() || !entry.quote.trim()) throw new Error(prefix + 'заполните значение и цитату.');
+        if (choices.length && !choices.includes(entry.value)) throw new Error(prefix + 'выберите значение из справочника.');
+        if (!normalized(corpus.pages[i].text).includes(normalized(entry.quote))) throw new Error(prefix + 'цитата не найдена в снимке.');
+        if (name === 'parameters' && !/^\d+$/u.test(entry.value)) throw new Error(prefix + 'нужно целое неотрицательное число без разделителей.');
+      }
+    }
+  }
+  return {format: corpus.format, gold_sha256: corpus.gold_sha256, ontology_sha256: corpus.ontology_sha256,
+    reviewer, date: new Date().toISOString(), pages: annotations};
+}
+byId('download').onclick = () => {
+  try {
+    const blob = new Blob([JSON.stringify(exportReview(), null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = node('a'); link.href = url; link.download = `${corpus.pages[0].split}_review.json`; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    dirty = false;
+    byId('message').textContent = 'JSON подготовлен к скачиванию. Сохраните файл, чтобы продолжить позже.';
+  } catch (error) { byId('message').textContent = error.message; }
+};
+byId('upload').onchange = async event => {
+  try {
+    const file = event.target.files[0]; if (!file) return;
+    const saved = JSON.parse(await file.text());
+    if (saved.format !== corpus.format || saved.gold_sha256 !== corpus.gold_sha256 || saved.ontology_sha256 !== corpus.ontology_sha256
+      || !Array.isArray(saved.pages) || saved.pages.length !== corpus.pages.length) throw new Error('Файл относится к другой форме или версии корпуса.');
+    saved.pages.forEach((page, i) => {
+      if (page.url !== corpus.pages[i].url || page.sha256 !== corpus.pages[i].sha256) throw new Error('Не совпадает страница или снимок.');
+      if (!page.fields || Object.keys(page.fields).length !== corpus.pages[i].fields.length) throw new Error('Не совпадает список полей.');
+      for (const field of corpus.pages[i].fields) {
+        const record = page.fields?.[field.name];
+        if (!record || !['pending', 'present', 'absent', 'uncertain'].includes(record.status)
+          || typeof record.note !== 'string' || !Array.isArray(record.entries)
+          || record.entries.some(e => typeof e.value !== 'string' || typeof e.quote !== 'string')) throw new Error('Неверный формат полей разметки.');
+      }
+    });
+    if (dirty && !confirm('Заменить текущие несохранённые ответы данными из JSON?')) return;
+    annotations = saved.pages; byId('reviewer').value = saved.reviewer || ''; dirty = false; render();
+    byId('message').textContent = 'Разметка загружена.';
+  } catch (error) { byId('message').textContent = error.message; }
+};
+for (const [i, page] of corpus.pages.entries()) { const option = node('option', `${i + 1}. ${page.url}`, byId('pages')); option.value = i; }
+for (const [name, text] of Object.entries(corpus.policy)) { node('h3', name, byId('policy')); node('p', text, byId('policy')); }
+byId('pages').onchange = () => { index = Number(byId('pages').value); render(); };
+byId('previous').onclick = () => { index--; render(); };
+byId('next').onclick = () => { index++; render(); };
+byId('reviewer').oninput = changed;
+window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
+render();
+</script>
+</html>

@@ -13,11 +13,12 @@
   "show_sources": true,
   "extraction": {
     "engine": "routerai",
-    "model": "qwen/qwen-2.5-7b-instruct",
+    "model": "qwen/qwen3-30b-a3b-instruct-2507",
     "base_url": "https://routerai.ru/api/v1",
     "max_tokens": 2000,
     "max_chars": 16000,
     "max_blocks": 40,
+    "use_lr": true,
     "max_block_chars": 2000
   },
   "profiles": {

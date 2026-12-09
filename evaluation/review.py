@@ -1,10 +1,11 @@
-"""Ручная проверка эталона и текста сохранённого источника."""
 import json
 
-from ..analysis.content_preprocessor import ContentPreprocessor
+from ontology_population.analysis.content_preprocessor import ContentPreprocessor
 
 
 class BenchmarkReviewer:
+    """Показывает эталон и текст сохранённого источника для ручной проверки."""
+
     def __init__(self, dataset, analyzer):
         self.dataset = dataset
         self.analyzer = analyzer

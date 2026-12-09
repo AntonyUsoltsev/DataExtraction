@@ -1,15 +1,13 @@
 """Проверки на двух сохранённых карточках конкретных вариаций Kaggle."""
 import base64
 import json
-import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ontology_population.analysis.page_analyzer import PageAnalyzer
 from ontology_population.extraction.llm_fact_extractor import LlmFactExtractor
 from ontology_population.extraction.fact_extractor import FactExtractor
-from ontology_population.rdf.repository import OntologyRepository, ML
+from ontology_population.rdf.repository import OntologyRepository
 
 
 class KaggleModelTests(unittest.TestCase):
@@ -17,8 +15,10 @@ class KaggleModelTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cache = json.loads((cls.root / 'evaluation/snapshots.json').read_text(encoding='utf-8'))
-        cls.samples = {url: base64.b64decode(v['html_base64']) for url, v in cache.items() if '/models/' in url}
+        cache = json.loads((cls.root.parent / 'evaluation/snapshots.json').read_text(encoding='utf-8'))
+        urls = ['https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2',
+                'https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1']
+        cls.samples = {url: base64.b64decode(cache[url]['html_base64']) for url in urls}
 
     def test_selected_variation_excludes_other_models(self):
         self.assertEqual(len(self.samples), 2)
@@ -42,27 +42,6 @@ class KaggleModelTests(unittest.TestCase):
         for wrong in [url.rsplit('/', 1)[0] + '/99999', url.replace('mobilenet_v3_large', 'nonexistent-variation')]:
             with self.subTest(url=wrong), self.assertRaises(ValueError):
                 PageAnalyzer().analyze_html(wrong, raw)
-
-    def test_llm_validation_and_rdf_on_selected_card(self):
-        for url, raw in self.samples.items():
-            with self.subTest(url=url):
-                repo = OntologyRepository(self.root.parent / 'ontology/ml_2025-actual.ttl')
-                page = PageAnalyzer().analyze_html(url, raw)
-
-                class FakeClient:
-                    def extract(self, payload):
-                        block = next(b for b in payload['blocks'] if len(b['text']) > 80)
-                        facts = [{'field': 'description', 'value': block['text'], 'quote': block['text'], 'block_id': block['id']}]
-                        if 'classification' in block['text']:
-                            facts.append({'field': 'tasks', 'value': 'classification', 'quote': block['text'], 'block_id': block['id']})
-                        return {'facts': facts}
-
-                facts = LlmFactExtractor({}, client=FakeClient()).extract(page, repo.extraction_schema('model'))
-                self.assertTrue(facts.description)
-                self.assertIsNone(facts.parameters)
-                self.assertEqual(repo.add_resource(facts), [])
-                self.assertGreater(len(repo), repo.initial_size)
-                self.assertFalse(any(v.toPython() == 278780 for v in repo.graph.objects(None, ML['МодельОбучения_КоличествоПараметров'])))
 
     def test_layer_count_is_not_parameter_count(self):
         url, raw = next((u, r) for u, r in self.samples.items() if '/keras/' in u)

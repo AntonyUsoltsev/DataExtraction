@@ -1,7 +1,6 @@
 """Контракты конфигурации и сценария наполнения; без сети и API."""
 import io
 import json
-import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -9,11 +8,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ontology_population.configuration import AppConfig
 from ontology_population.population_service import PopulationService
 from ontology_population.analysis.page_analyzer import PageAnalyzer
-from ontology_population.evaluation.dataset import BenchmarkDataset
+from evaluation.dataset import BenchmarkDataset
 from rdflib import Graph
 
 
@@ -37,7 +35,7 @@ class WorkflowTests(unittest.TestCase):
                 AppConfig.load(path)
 
     def page(self):
-        dataset = BenchmarkDataset(self.root / 'evaluation/gold.json')
+        dataset = BenchmarkDataset(self.root.parent / 'evaluation/gold.json')
         entry = dataset.data['pages'][0]
         return PageAnalyzer().analyze_html(entry['url'], dataset.html(entry))
 

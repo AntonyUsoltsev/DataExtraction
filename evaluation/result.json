@@ -1,0 +1,1291 @@
+{
+  "split": "dev",
+  "ontology_sha256": "8fddbbd38fa9bffe3771660a72d2206e56e0895ca52ede37dfb9ec27631ea183",
+  "lr_sha256": "2d8599d3870fc45a38ff9f470decb109b089733e8bbb3413da34d8f5704fa0b5",
+  "gold_sha256": "5da26f86a18f3606cfeaf8eeb46edd6d39483b7feb73996b17688cd47b2b48b5",
+  "snapshot_sha256": {
+    "https://huggingface.co/openai-community/gpt2": "b061561ff77ea1709c76980d99b66777ba5e87d23bbcec84e1cdf8da44b3ede4",
+    "https://huggingface.co/datasets/rajpurkar/squad": "89a5116d272f48a05ef990b58d6afdc396be366c416f7a09536087b7643f7e21",
+    "https://www.kaggle.com/datasets/uciml/iris": "06539c0a2e39a1ad2f161535f1699c29adadca976beec861b4ba498010767e75",
+    "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset": "c6334c2647b96275964f16c1a5d6239f3908e2f9333a37566e5f0cf490ae4cc5",
+    "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2": "57d8b745dd52917740400970282c69cda96d7c7868005ee509818d906c8bf1fd",
+    "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1": "565534982ef9f15f3d524c7bf2e7c8a324dcd4dae97e64971da8b8b9dae147c9"
+  },
+  "extraction_policy": {
+    "dataset_size": "For this benchmark extract the explicitly stated record/example count, not file or disk volume and not column count. Prefer a summary/overview/directory description over split tables; preserve its version/split and approximate bounds. Do not sum splits or derive totals arithmetically. If no single count can be selected under this priority, omit the scalar field."
+  },
+  "profiles": {
+    "default": {
+      "kind": "unknown",
+      "render_js": false,
+      "content_selector": "main, article",
+      "title_selector": "h1"
+    },
+    "kaggle": {
+      "render_js": true,
+      "content_selector": "body",
+      "title_selector": "h1"
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "analysis\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "analysis\\content_preprocessor.py": "a480d6a9bbc50645636b5a5e944f7853985d2cc0c7e69fb599945835ce8fa4c8",
+    "analysis\\default_page_analyzer.py": "09962a3182b92e442ddab619c154c04e47bc20e208da86863e235c127201e3f1",
+    "analysis\\huggingface_page_analyzer.py": "ef4b005c3b44c20138b798c36122fb91019e938132b53fcfe6ea55070a56fc2b",
+    "analysis\\kaggle_page_analyzer.py": "81cd53055f16eb1191d185a7f158b364a9f9d12cfe1957399a42d96edfba3645",
+    "analysis\\page_analyzer.py": "b3f9b02426be6b663de0fe50c38dfa6610597edba95b64ebd672af3fe63228ca",
+    "audit_ontology.py": "3173af0c40734386b095b214b441a4f1dc7a88f8beb9a47e2a5e3bca7b96e50a",
+    "configuration.py": "eb26dfac5c5c4c4a1c3efbc8e535e42695dc55a47997766fb3b7f7e2aa648788",
+    "console.py": "07d2c3ced4936f5ba616b71676d4be9559b1dcebc7f64d0fff24f879be690794",
+    "domain\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "domain\\models.py": "a3da7c2f3bf50cb6abfe5288ec1252afe2547ce3496a3117fd6f36215e202a58",
+    "evaluate.py": "39a9063db33626bca8252954c24ff62376809fd65d24ec5528304369e55bb86b",
+    "evaluation\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation\\dataset.py": "5fa51d8e330766979e358a1302921baebcbf8c119c16419d5946aa70f90ab619",
+    "evaluation\\metrics.py": "b8a4c2640026996f2ec330f57429b352b39df2b2e9644ac72f80f9f3d6379d6a",
+    "evaluation\\report.py": "fbab5698f0a7bb46777551e382a16cbd2c882d2061e0734dd41a96974d138179",
+    "evaluation\\review.py": "4e0cfea00d57275f2842ab05c0b385ab49cca1f2449db1d3327e74ade3f667af",
+    "evaluation\\runner.py": "73b10c207e2e73c955fcc0c5dacb875e3cfa377d7af02047695cdb128c2f3ab2",
+    "evaluation\\value_canonicalizer.py": "88b7fcea9c3e11e4076fa601e959e0807b1a63e60ec67b0c10d4c6ae8e6a9f85",
+    "extraction\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "extraction\\default_fact_extractor.py": "242b1025bb1ef9a37f6d69c5bff173f77596da062b217caf2071563b9f7a1639",
+    "extraction\\fact_extractor.py": "a95816e2c84fb7f7a6d1f59a9618675bf7208a82901b7ce155589f5354f0fc18",
+    "extraction\\fact_normalizer.py": "25903a6f67803cea7ec51db41d8af64e69016fb41a4a6817fde8b7372aaacd9f",
+    "extraction\\fact_validator.py": "0bcc4f4b8fa86e7cc22eec05d1192163fbea21c8ca071f09b95deffa73eb951d",
+    "extraction\\huggingface_fact_extractor.py": "96a5cd3057c359d4ed6fa8bb73e7fcc389ca3d3d2d26c3d7b85dce815b60ea9f",
+    "extraction\\kaggle_fact_extractor.py": "5fb60ed019f101f1b3495edcb83bb7e963f887c70141177f9362c6ef6f4a81c9",
+    "extraction\\llm_fact_extractor.py": "24fa4e0d7296827dfebea5190b025db65f5613c2bd8595e01f194db505ac0149",
+    "extraction\\routerai_client.py": "e15c76189c969d6e9311b0b27ebe5beb36a68fa029194acd99eea3fd727a6f05",
+    "from_url.py": "2df8a2b56f70ae82a4c64a458f926f04d4448b1de861626e2ae7302e9333b716",
+    "population_service.py": "0b47f9422f62e126fd68ad092663ec56f23710798e16421561514a7756a6b8da",
+    "rdf\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rdf\\repository.py": "d0ee148cfa484056061d735dbf2c5e0a42abc361764059aa56252f27fb5a51ff",
+    "tests\\test_benchmark.py": "545e9553338e98d43d813936bc6237ac700409be4c6d9031d58ffc0de696a0e8",
+    "tests\\test_fact_validation.py": "acb04c2161682a1fb8795d490b4a8501da19f2fc9b6fe7f0ae3288ac97ae3be5",
+    "tests\\test_kaggle_models.py": "64ea823c9e1e9fabbf6c4c02433a8d09fa489c9c412cb0a9f4caae69b5f52e6a",
+    "tests\\test_routerai_client.py": "410599702b3145f60f21c083b1f605f037a57c0889a9aa951370e788211fa38d",
+    "tests\\test_workflow.py": "a7e5faebbd238832465d235c82cabe792b588f284934ba8f0a26e54f72c3f259"
+  },
+  "settings": {
+    "model": "qwen/qwen3-30b-a3b-instruct-2507",
+    "base_url": "https://routerai.ru/api/v1",
+    "max_tokens": 2000,
+    "max_chars": 16000,
+    "max_blocks": 40,
+    "max_block_chars": 2000
+  },
+  "versions": {
+    "scikit-learn": "1.8.0",
+    "openai": "3.41.0",
+    "rdflib": "7.2.1"
+  },
+  "results": {
+    "rules": {
+      "predictions": {
+        "https://huggingface.co/openai-community/gpt2": {
+          "values": {
+            "name": "GPT-2",
+            "url": "https://huggingface.co/openai-community/gpt2",
+            "description": "Pretrained model on English language using a causal language modeling (CLM) objective. It was introduced in this paper and first released at this page .",
+            "parameters": 124000000,
+            "tasks": [
+              "text generation"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "GPT-2"
+            ],
+            "description": [
+              "Pretrained model on English language using a causal language modeling (CLM) objective. It was introduced in this paper and first released at this page ."
+            ],
+            "url": [
+              "https://huggingface.co/openai-community/gpt2"
+            ],
+            "parameters": [
+              124000000
+            ],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#ГенерацияТекста"
+            ]
+          },
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.0013796000021102373,
+          "added_triples": 9,
+          "evidence": {
+            "name": [
+              {
+                "value": "GPT-2",
+                "quote": "GPT-2",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/openai-community/gpt2",
+                "quote": "https://huggingface.co/openai-community/gpt2",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Pretrained model on English language using a causal language modeling (CLM) objective. It was introduced in this paper and first released at this page .",
+                "quote": "Pretrained model on English language using a causal language modeling (CLM) objective. It was introduced in this paper and first released at this page .",
+                "section": "gpt-2",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > p:nth-of-type(2)"
+              }
+            ],
+            "parameters": [
+              {
+                "value": 124000000,
+                "quote": "124M",
+                "section": "model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > p:nth-of-type(7)"
+              }
+            ],
+            "tasks": [
+              {
+                "value": "text generation",
+                "quote": "text generation",
+                "section": "intended uses & limitations",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > p:nth-of-type(9)"
+              }
+            ]
+          }
+        },
+        "https://huggingface.co/datasets/rajpurkar/squad": {
+          "values": {
+            "name": "SQuAD",
+            "url": "https://huggingface.co/datasets/rajpurkar/squad",
+            "description": "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable.",
+            "languages": [
+              "en"
+            ],
+            "licenses": [
+              "cc-by-sa-4.0"
+            ],
+            "tasks": [
+              "question answering"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "SQuAD"
+            ],
+            "description": [
+              "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable."
+            ],
+            "url": [
+              "https://huggingface.co/datasets/rajpurkar/squad"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#английский"
+            ],
+            "licenses": [
+              "cc-by-sa-4.0"
+            ],
+            "tasks": []
+          },
+          "warnings": [
+            "Нет точного соответствия в онтологическом словаре: tasks = question answering; не внесено"
+          ],
+          "resource_context": {},
+          "seconds": 0.0010262999967380892,
+          "added_triples": 9,
+          "evidence": {
+            "name": [
+              {
+                "value": "SQuAD",
+                "quote": "SQuAD",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/datasets/rajpurkar/squad",
+                "quote": "https://huggingface.co/datasets/rajpurkar/squad",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable.",
+                "quote": "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable.",
+                "section": "dataset summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ],
+            "tasks": [
+              {
+                "value": "question answering",
+                "quote": "Question Answering",
+                "section": "supported tasks and leaderboards",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(3)"
+              }
+            ],
+            "languages": [
+              {
+                "value": "en",
+                "quote": "English",
+                "section": "languages",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(4)"
+              }
+            ],
+            "licenses": [
+              {
+                "value": "cc-by-sa-4.0",
+                "quote": "CC BY-SA 4.0",
+                "section": "licensing information",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(17)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/datasets/uciml/iris": {
+          "values": {
+            "name": "Iris Species",
+            "url": "https://www.kaggle.com/datasets/uciml/iris",
+            "description": "The Iris dataset was used in R.A. Fisher's classic 1936 paper, The Use of Multiple Measurements in Taxonomic Problems , and can also be found on the UCI Machine Learning Repository ."
+          },
+          "rdf_values": {
+            "name": [
+              "Iris Species"
+            ],
+            "description": [
+              "The Iris dataset was used in R.A. Fisher's classic 1936 paper, The Use of Multiple Measurements in Taxonomic Problems , and can also be found on the UCI Machine Learning Repository ."
+            ],
+            "url": [
+              "https://www.kaggle.com/datasets/uciml/iris"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.00041290000081062317,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "Iris Species",
+                "quote": "Iris Species",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/datasets/uciml/iris",
+                "quote": "https://www.kaggle.com/datasets/uciml/iris",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "The Iris dataset was used in R.A. Fisher's classic 1936 paper, The Use of Multiple Measurements in Taxonomic Problems , and can also be found on the UCI Machine Learning Repository .",
+                "quote": "The Iris dataset was used in R.A. Fisher's classic 1936 paper, The Use of Multiple Measurements in Taxonomic Problems , and can also be found on the UCI Machine Learning Repository .",
+                "section": "dataset summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset": {
+          "values": {
+            "name": "Student Depression Detection Dataset",
+            "url": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+            "description": "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems."
+          },
+          "rdf_values": {
+            "name": [
+              "Student Depression Detection Dataset"
+            ],
+            "description": [
+              "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems."
+            ],
+            "url": [
+              "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "warnings": [],
+          "resource_context": {},
+          "seconds": 0.00034839999716496095,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "Student Depression Detection Dataset",
+                "quote": "Student Depression Detection Dataset",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+                "quote": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems.",
+                "quote": "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems.",
+                "section": "dataset summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2": {
+          "values": {
+            "name": "MobileNetV3",
+            "url": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+            "description": "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers."
+          },
+          "rdf_values": {
+            "name": [
+              "MobileNetV3"
+            ],
+            "description": [
+              "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers."
+            ],
+            "url": [
+              "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "warnings": [],
+          "resource_context": {
+            "level": "variation",
+            "framework": "keras",
+            "variation": "mobilenet_v3_large",
+            "version": "2"
+          },
+          "seconds": 0.0004819000023417175,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "MobileNetV3",
+                "quote": "MobileNetV3",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+                "quote": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers.",
+                "quote": "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers.",
+                "section": "model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1": {
+          "values": {
+            "name": "mobilenet_v3",
+            "url": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+            "description": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75)."
+          },
+          "rdf_values": {
+            "name": [
+              "mobilenet_v3"
+            ],
+            "description": [
+              "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75)."
+            ],
+            "url": [
+              "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "warnings": [],
+          "resource_context": {
+            "level": "variation",
+            "framework": "tensorFlow2",
+            "variation": "large-075-224-classification",
+            "version": "1"
+          },
+          "seconds": 0.0005305000013322569,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "mobilenet_v3",
+                "quote": "mobilenet_v3",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+                "quote": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75).",
+                "quote": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75).",
+                "section": "model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        }
+      },
+      "extraction": {
+        "pages": 6,
+        "errors": [],
+        "by_field": {
+          "parameters": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "tasks": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          },
+          "languages": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "licenses": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "dataset_size": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "micro": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 7,
+          "precision": 0.8,
+          "recall": 0.36363636363636365,
+          "f1": 0.5
+        },
+        "annotation_coverage": {
+          "parameters": {
+            "annotated_pages": 3,
+            "positive_pages": 1,
+            "negative_pages": 2,
+            "gold_facts": 1
+          },
+          "tasks": {
+            "annotated_pages": 5,
+            "positive_pages": 4,
+            "negative_pages": 1,
+            "gold_facts": 4
+          },
+          "languages": {
+            "annotated_pages": 1,
+            "positive_pages": 1,
+            "negative_pages": 0,
+            "gold_facts": 1
+          },
+          "licenses": {
+            "annotated_pages": 3,
+            "positive_pages": 3,
+            "negative_pages": 0,
+            "gold_facts": 3
+          },
+          "dataset_size": {
+            "annotated_pages": 2,
+            "positive_pages": 2,
+            "negative_pages": 0,
+            "gold_facts": 2
+          }
+        },
+        "macro_field_f1": 0.5666666666666667,
+        "provisional": true,
+        "complete": true
+      },
+      "rdf": {
+        "pages": 6,
+        "errors": [],
+        "by_field": {
+          "parameters": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "tasks": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "languages": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "licenses": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "dataset_size": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "micro": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 7,
+          "precision": 1.0,
+          "recall": 0.36363636363636365,
+          "f1": 0.5333333333333333
+        },
+        "annotation_coverage": {
+          "parameters": {
+            "annotated_pages": 3,
+            "positive_pages": 1,
+            "negative_pages": 2,
+            "gold_facts": 1
+          },
+          "tasks": {
+            "annotated_pages": 5,
+            "positive_pages": 4,
+            "negative_pages": 1,
+            "gold_facts": 4
+          },
+          "languages": {
+            "annotated_pages": 1,
+            "positive_pages": 1,
+            "negative_pages": 0,
+            "gold_facts": 1
+          },
+          "licenses": {
+            "annotated_pages": 3,
+            "positive_pages": 3,
+            "negative_pages": 0,
+            "gold_facts": 3
+          },
+          "dataset_size": {
+            "annotated_pages": 2,
+            "positive_pages": 2,
+            "negative_pages": 0,
+            "gold_facts": 2
+          }
+        },
+        "macro_field_f1": 0.58,
+        "provisional": true,
+        "complete": true
+      }
+    },
+    "routerai": {
+      "predictions": {
+        "https://huggingface.co/openai-community/gpt2": {
+          "values": {
+            "name": "GPT-2",
+            "url": "https://huggingface.co/openai-community/gpt2",
+            "description": "GPT-2 is a transformers model pretrained on a very large corpus of English data in a self-supervised fashion. This means it was pretrained on the raw texts only, with no humans labelling them in any way (which is why it can use lots of publicly available data) with an automatic process to generate inputs and labels from those texts. More precisely, it was trained to guess the next word in sentences.",
+            "parameters": 124000000
+          },
+          "rdf_values": {
+            "name": [
+              "GPT-2"
+            ],
+            "description": [
+              "GPT-2 is a transformers model pretrained on a very large corpus of English data in a self-supervised fashion. This means it was pretrained on the raw texts only, with no humans labelling them in any way (which is why it can use lots of publicly available data) with an automatic process to generate inputs and labels from those texts. More precisely, it was trained to guess the next word in sentences."
+            ],
+            "url": [
+              "https://huggingface.co/openai-community/gpt2"
+            ],
+            "parameters": [
+              124000000
+            ],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "warnings": [
+            "LLM: tasks пропущено — задача не подтверждена цитатой; название бенчмарка недостаточно"
+          ],
+          "resource_context": {},
+          "seconds": 4.101333300000988,
+          "added_triples": 8,
+          "evidence": {
+            "name": [
+              {
+                "value": "GPT-2",
+                "quote": "GPT-2",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/openai-community/gpt2",
+                "quote": "https://huggingface.co/openai-community/gpt2",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "GPT-2 is a transformers model pretrained on a very large corpus of English data in a self-supervised fashion. This means it was pretrained on the raw texts only, with no humans labelling them in any way (which is why it can use lots of publicly available data) with an automatic process to generate inputs and labels from those texts. More precisely, it was trained to guess the next word in sentences.",
+                "quote": "GPT-2 is a transformers model pretrained on a very large corpus of English data in a self-supervised fashion. This means it was pretrained on the raw texts only, with no humans labelling them in any way (which is why it can use lots of publicly available data) with an automatic process to generate inputs and labels from those texts. More precisely, it was trained to guess the next word in sentences.",
+                "section": "Model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > p:nth-of-type(4)"
+              }
+            ],
+            "parameters": [
+              {
+                "value": 124000000,
+                "quote": "This is the smallest version of GPT-2, with 124M parameters.",
+                "section": "Model description",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > p:nth-of-type(7)"
+              }
+            ]
+          }
+        },
+        "https://huggingface.co/datasets/rajpurkar/squad": {
+          "values": {
+            "name": "SQuAD",
+            "url": "https://huggingface.co/datasets/rajpurkar/squad",
+            "description": "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable.",
+            "languages": [
+              "en"
+            ],
+            "licenses": [
+              "cc-by-sa-4.0"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "SQuAD"
+            ],
+            "description": [
+              "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable."
+            ],
+            "url": [
+              "https://huggingface.co/datasets/rajpurkar/squad"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#английский"
+            ],
+            "licenses": [
+              "cc-by-sa-4.0"
+            ],
+            "tasks": []
+          },
+          "warnings": [
+            "LLM: dataset_size пропущено — для размера версии или части датасета необходимо поле scope",
+            "LLM: tasks пропущено — задача не подтверждена цитатой; название бенчмарка недостаточно"
+          ],
+          "resource_context": {},
+          "seconds": 5.59746670000095,
+          "added_triples": 9,
+          "evidence": {
+            "name": [
+              {
+                "value": "SQuAD",
+                "quote": "SQuAD",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://huggingface.co/datasets/rajpurkar/squad",
+                "quote": "https://huggingface.co/datasets/rajpurkar/squad",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable.",
+                "quote": "Stanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage, or the question might be unanswerable.",
+                "section": "Dataset Summary",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ],
+            "languages": [
+              {
+                "value": "en",
+                "quote": "English ( en ).",
+                "section": "Languages",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(4)"
+              }
+            ],
+            "licenses": [
+              {
+                "value": "cc-by-sa-4.0",
+                "quote": "The dataset is distributed under the CC BY-SA 4.0 license.",
+                "section": "Licensing Information",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p:nth-of-type(17)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/datasets/uciml/iris": {
+          "values": {
+            "name": "Iris Species",
+            "url": "https://www.kaggle.com/datasets/uciml/iris",
+            "description": "Classify iris plants into three species in this classic dataset",
+            "licenses": [
+              "cc0-1.0"
+            ],
+            "tasks": [
+              "classification"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "Iris Species"
+            ],
+            "description": [
+              "Classify iris plants into three species in this classic dataset"
+            ],
+            "url": [
+              "https://www.kaggle.com/datasets/uciml/iris"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [
+              "cc0-1.0"
+            ],
+            "tasks": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#Классификация"
+            ]
+          },
+          "warnings": [
+            "LLM: dataset_size пропущено — размер должен однозначно содержать число и единицы без количества признаков",
+            "LLM: кандидат пропущен — язык не подтверждён цитатой"
+          ],
+          "resource_context": {},
+          "seconds": 7.775531800001772,
+          "added_triples": 9,
+          "evidence": {
+            "name": [
+              {
+                "value": "Iris Species",
+                "quote": "Iris Species",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/datasets/uciml/iris",
+                "quote": "https://www.kaggle.com/datasets/uciml/iris",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Classify iris plants into three species in this classic dataset",
+                "quote": "Classify iris plants into three species in this classic dataset",
+                "section": "Iris Species",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)"
+              }
+            ],
+            "licenses": [
+              {
+                "value": "cc0-1.0",
+                "quote": "CC0: Public Domain",
+                "section": "License",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2)"
+              }
+            ],
+            "tasks": [
+              {
+                "value": "classification",
+                "quote": "Classify iris plants into three species in this classic dataset",
+                "section": "Iris Species",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset": {
+          "values": {
+            "name": "Student Depression Detection Dataset",
+            "url": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+            "description": "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems.",
+            "dataset_size": "4,464 records",
+            "licenses": [
+              "cc-by-sa-4.0"
+            ],
+            "tasks": [
+              "classification"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "Student Depression Detection Dataset"
+            ],
+            "description": [
+              "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems."
+            ],
+            "url": [
+              "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset"
+            ],
+            "parameters": [],
+            "dataset_size": [
+              "4,464 records"
+            ],
+            "languages": [],
+            "licenses": [
+              "cc-by-sa-4.0"
+            ],
+            "tasks": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#Классификация"
+            ]
+          },
+          "warnings": [
+            "LLM: кандидат пропущен — язык не подтверждён цитатой"
+          ],
+          "resource_context": {},
+          "seconds": 5.30633520000265,
+          "added_triples": 10,
+          "evidence": {
+            "name": [
+              {
+                "value": "Student Depression Detection Dataset",
+                "quote": "Student Depression Detection Dataset",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+                "quote": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems.",
+                "quote": "Mental health among students has become a growing concern globally, heavily influenced by academic pressure, financial challenges, social isolation, and health-related issues. This survey-based dataset was collected to examine factors associated with depression among students. By analyzing demographic, academic, social, economic, and health-related information, we can discover patterns that identify students who might be vulnerable to mental health problems.",
+                "section": "About Dataset",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ],
+            "dataset_size": [
+              {
+                "value": "4,464 records",
+                "quote": "This dataset contains 4,464 records (responses) and 13 features (12 independent variables and 1 target variable).",
+                "section": "Student Depression Detection Dataset (2 files)",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)"
+              }
+            ],
+            "licenses": [
+              {
+                "value": "cc-by-sa-4.0",
+                "quote": "CC BY-SA 4.0",
+                "section": "License",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2)"
+              }
+            ],
+            "tasks": [
+              {
+                "value": "classification",
+                "quote": "Classification",
+                "section": "Tags",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2": {
+          "values": {
+            "name": "MobileNetV3",
+            "url": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+            "description": "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers."
+          },
+          "rdf_values": {
+            "name": [
+              "MobileNetV3"
+            ],
+            "description": [
+              "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers."
+            ],
+            "url": [
+              "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": []
+          },
+          "warnings": [],
+          "resource_context": {
+            "level": "variation",
+            "framework": "keras",
+            "variation": "mobilenet_v3_large",
+            "version": "2"
+          },
+          "seconds": 1.6041430000004766,
+          "added_triples": 7,
+          "evidence": {
+            "name": [
+              {
+                "value": "MobileNetV3",
+                "quote": "MobileNetV3",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+                "quote": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers.",
+                "quote": "MobileNetV3 model with 28 layers where the batch normalization and hard-swish activation are applied after the convolution layers.",
+                "section": "About Variation",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        },
+        "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1": {
+          "values": {
+            "name": "mobilenet_v3",
+            "url": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+            "description": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75).",
+            "tasks": [
+              "classification"
+            ]
+          },
+          "rdf_values": {
+            "name": [
+              "mobilenet_v3"
+            ],
+            "description": [
+              "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75)."
+            ],
+            "url": [
+              "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1"
+            ],
+            "parameters": [],
+            "dataset_size": [],
+            "languages": [],
+            "licenses": [],
+            "tasks": [
+              "http://www.iis.nsk.su/AI_Lab/INIR_BaseOntology#Классификация"
+            ]
+          },
+          "warnings": [],
+          "resource_context": {
+            "level": "variation",
+            "framework": "tensorFlow2",
+            "variation": "large-075-224-classification",
+            "version": "1"
+          },
+          "seconds": 6.251409599997714,
+          "added_triples": 8,
+          "evidence": {
+            "name": [
+              {
+                "value": "mobilenet_v3",
+                "quote": "mobilenet_v3",
+                "section": "Title",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1)"
+              }
+            ],
+            "url": [
+              {
+                "value": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+                "quote": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+                "section": "URL",
+                "selector": ""
+              }
+            ],
+            "description": [
+              {
+                "value": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75).",
+                "quote": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75).",
+                "section": "About Variation",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ],
+            "tasks": [
+              {
+                "value": "classification",
+                "quote": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75).",
+                "section": "About Variation",
+                "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)"
+              }
+            ]
+          }
+        }
+      },
+      "extraction": {
+        "pages": 6,
+        "errors": [],
+        "by_field": {
+          "parameters": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "tasks": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "languages": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "licenses": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "dataset_size": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "micro": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9
+        },
+        "annotation_coverage": {
+          "parameters": {
+            "annotated_pages": 3,
+            "positive_pages": 1,
+            "negative_pages": 2,
+            "gold_facts": 1
+          },
+          "tasks": {
+            "annotated_pages": 5,
+            "positive_pages": 4,
+            "negative_pages": 1,
+            "gold_facts": 4
+          },
+          "languages": {
+            "annotated_pages": 1,
+            "positive_pages": 1,
+            "negative_pages": 0,
+            "gold_facts": 1
+          },
+          "licenses": {
+            "annotated_pages": 3,
+            "positive_pages": 3,
+            "negative_pages": 0,
+            "gold_facts": 3
+          },
+          "dataset_size": {
+            "annotated_pages": 2,
+            "positive_pages": 2,
+            "negative_pages": 0,
+            "gold_facts": 2
+          }
+        },
+        "macro_field_f1": 0.9047619047619048,
+        "provisional": true,
+        "complete": true
+      },
+      "rdf": {
+        "pages": 6,
+        "errors": [],
+        "by_field": {
+          "parameters": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "tasks": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "languages": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "licenses": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "dataset_size": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "micro": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9
+        },
+        "annotation_coverage": {
+          "parameters": {
+            "annotated_pages": 3,
+            "positive_pages": 1,
+            "negative_pages": 2,
+            "gold_facts": 1
+          },
+          "tasks": {
+            "annotated_pages": 5,
+            "positive_pages": 4,
+            "negative_pages": 1,
+            "gold_facts": 4
+          },
+          "languages": {
+            "annotated_pages": 1,
+            "positive_pages": 1,
+            "negative_pages": 0,
+            "gold_facts": 1
+          },
+          "licenses": {
+            "annotated_pages": 3,
+            "positive_pages": 3,
+            "negative_pages": 0,
+            "gold_facts": 3
+          },
+          "dataset_size": {
+            "annotated_pages": 2,
+            "positive_pages": 2,
+            "negative_pages": 0,
+            "gold_facts": 2
+          }
+        },
+        "macro_field_f1": 0.9047619047619048,
+        "provisional": true,
+        "complete": true
+      }
+    }
+  }
+}

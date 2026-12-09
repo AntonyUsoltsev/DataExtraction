@@ -9,10 +9,10 @@ from pathlib import Path
 
 import numpy as np
 
-from shared.dataset import PageRecord
-from shared.evaluation import MethodResult
-from shared.extractor_protocol import labels_from_extracted_text
-from shared.leaves import leaf_texts_and_labels
+from ..shared.dataset import PageRecord
+from ..shared.evaluation import MethodResult
+from ..shared.extractor_protocol import labels_from_extracted_text
+from ..shared.leaves import leaf_texts_and_labels
 
 METHOD_NAME = "Mozilla Readability"
 READABILITY_SCRIPT = Path(__file__).resolve().parents[1] / "node" / "readability_extract.mjs"

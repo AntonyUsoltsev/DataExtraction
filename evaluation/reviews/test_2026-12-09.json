@@ -1,0 +1,406 @@
+{
+  "format": "ontology-blind-review-v1",
+  "gold_sha256": "ae6b2491e2d0082d22b039883702a3acbc6ac2413282168acdf1f0b1430c3133",
+  "ontology_sha256": "8fddbbd38fa9bffe3771660a72d2206e56e0895ca52ede37dfb9ec27631ea183",
+  "reviewer": "Anton U",
+  "date": "2026-12-09T16:41:29.803Z",
+  "pages": [
+    {
+      "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "sha256": "565d87127a4f9bb8fe90707635a2353c674625046bc71299f2ec4fcf0825dd32",
+      "split": "test",
+      "fields": {
+        "parameters": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "67000000",
+              "quote": "Model size\n67M params"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "This model can be used for  topic classification"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/stanfordnlp/imdb",
+      "sha256": "2a0c84e4a0e9966bcd38909b62ce374e37be24360025022fea5cf92d3d50ddf9",
+      "split": "test",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "100000",
+              "quote": "Number of rows:\n100,000"
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "absent",
+          "entries": [],
+          "note": "не найдено на странице"
+        },
+        "licenses": {
+          "status": "absent",
+          "entries": [],
+          "note": "не найдено на странице"
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "This is a dataset for binary sentiment classification "
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/microsoft/resnet-50",
+      "sha256": "3d38ecb211233758593ea1851e498a1b27d20627feefa7bfb4a8a2ad8b46c1f4",
+      "split": "test",
+      "fields": {
+        "parameters": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "25600000",
+              "quote": "Model size\n25.6M params"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "You can use the raw model for image classification."
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/EleutherAI/pythia-70m",
+      "sha256": "830a3c1aa8d1af8ce084c37550dbed0fa10f33a461ae9c1fcef20a3ad12443c4",
+      "split": "test",
+      "fields": {
+        "parameters": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "95600000",
+              "quote": "Model size\n95.6M params"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "uncertain",
+          "entries": [
+            {
+              "value": "",
+              "quote": ""
+            }
+          ],
+          "note": "The primary intended use of Pythia is research on the behavior, functionality, and limitations of large language models."
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/ylecun/mnist",
+      "sha256": "2e5158682600b8827412e704fee8fa81af0f6579d2218c20d265f5d4e0510cee",
+      "split": "test",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "70000",
+              "quote": "Number of rows:\n70,000"
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "en",
+              "quote": "Languages:\nEnglish"
+            }
+          ],
+          "note": ""
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "MIT Licence",
+              "quote": "Licensing Information\nMIT Licence"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "Supported Tasks and Leaderboards\nimage-classification"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/PolyAI/banking77",
+      "sha256": "6bec4a187561b67ce3627f82e57aa57e1ad6d950a03fd91521c24a5b348cdbdc",
+      "split": "test",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "13083",
+              "quote": "Number of rows:\n13,083"
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "en",
+              "quote": "Languages:\nEnglish"
+            }
+          ],
+          "note": ""
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "Creative Commons Attribution 4.0 International",
+              "quote": "Licensing Information\nCreative Commons Attribution 4.0 International"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "Supported Tasks and Leaderboards\nIntent classification, intent detection"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/uciml/mushroom-classification",
+      "sha256": "2c87408589a54837551662aa958f8a38b2ff03057383ab72e967999e73365005",
+      "split": "test",
+      "fields": {
+        "dataset_size": {
+          "status": "absent",
+          "entries": [],
+          "note": "есть значение 8124\n\n\nmushrooms.csv(374 kB)\n\n\n10 of 23 columns\n\nclass\nedible=e, poisonous=p\n\ne\n52%\np\n48%\nValid\n8124\n100%"
+        },
+        "languages": {
+          "status": "absent",
+          "entries": [],
+          "note": "Нет слов в датасете"
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "CC0: Public Domain",
+              "quote": "License\nCC0: Public Domain"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "absent",
+          "entries": [],
+          "note": "Нет прямого упоминания, возможно классификация"
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/zynicide/wine-reviews",
+      "sha256": "10626bbee3aea48a1628d6c3136745f2832968b0bf34a752400b8c57a2bbd37f",
+      "split": "test",
+      "fields": {
+        "dataset_size": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "130000",
+              "quote": "Wine Reviews\n130k wine reviews with variety, "
+            }
+          ],
+          "note": ""
+        },
+        "languages": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "Нет прямого упоминания языка но можно понять из превью значений датасета"
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "CC BY-NC-SA 4.0",
+              "quote": "License\nCC BY-NC-SA 4.0"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "forecasting",
+              "quote": "dataset offers some great opportunities for sentiment analysis and other text related predictive models. "
+            }
+          ],
+          "note": "Не уверен над типом задачи"
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/heptapod/titanic",
+      "sha256": "dfa52f3ddf5e639cb98ce24760f93c6087f68d222c5b37c10cdb429f3aeeaf9d",
+      "split": "test",
+      "fields": {
+        "dataset_size": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "Есть значение 1309 в превью\ntrain_and_test2.csv(83.88 kB)\n\n\n10 of 28 columns\n\nPassengerid\nLabel\tCount\n1.00 - 131.80\t131\n131.80 - 262.60\t131\n262.60 - 393.40\t131\n393.40 - 524.20\t131\n524.20 - 655.00\t130\n655.00 - 785.80\t131\n785.80 - 916.60\t131\n916.60 - 1047.40\t131\n1047.40 - 1178.20\t131\n1178.20 - 1309.00\t131\n1\n1309\nValid\n1309\n"
+        },
+        "languages": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "Нет слов в датасете, только цифры"
+        },
+        "licenses": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "Database: Open Database, Contents: Database Contents",
+              "quote": "License\nDatabase: Open Database, Contents: Database Contents"
+            }
+          ],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "regression",
+              "quote": "be better suited for binary logistic regression:"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1",
+      "sha256": "7245c198442e410e5948476cbe206196c0724507ca7cbc5d3f65139f2584fb73",
+      "split": "test",
+      "fields": {
+        "parameters": {
+          "status": "uncertain",
+          "entries": [],
+          "note": "нет упоминания параметров"
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "Inception V3 is a neural network architecture for image classification"
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1",
+      "sha256": "54df781f75f05c16ea8d41209853fef975639df215cd49f23a8ebed06675b8d4",
+      "split": "test",
+      "fields": {
+        "parameters": {
+          "status": "absent",
+          "entries": [],
+          "note": "Нет упомининая числа параметров"
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "classification",
+              "quote": "ResNet V2 is a family of network architectures for image classification with a variable number of layers."
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2",
+      "sha256": "b144dc0433ff258c7d69f150b3f1170383d8d0056371057fa21b700a84072918",
+      "split": "test",
+      "fields": {
+        "parameters": {
+          "status": "pending",
+          "entries": [],
+          "note": ""
+        },
+        "tasks": {
+          "status": "present",
+          "entries": [
+            {
+              "value": "clustering",
+              "quote": "The Universal Sentence Encoder encodes text into high dimensional vectors that can be used for text classification, semantic similarity, clustering and other natural language tasks."
+            },
+            {
+              "value": "natural language understanding",
+              "quote": "The Universal Sentence Encoder encodes text into high dimensional vectors that can be used for text classification, semantic similarity, clustering and other natural language tasks."
+            },
+            {
+              "value": "classification",
+              "quote": "The Universal Sentence Encoder encodes text into high dimensional vectors that can be used for text classification, semantic similarity, clustering and other natural language tasks."
+            }
+          ],
+          "note": ""
+        }
+      }
+    }
+  ]
+}

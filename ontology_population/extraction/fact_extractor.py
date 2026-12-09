@@ -1,4 +1,3 @@
-"""Выбор обработчика правил по сайту."""
 from urllib.parse import urlparse
 
 from .default_fact_extractor import DefaultFactExtractor
@@ -7,6 +6,8 @@ from .kaggle_fact_extractor import KaggleFactExtractor
 
 
 class FactExtractor:
+    """Выбирает обработчик правил извлечения по сайту."""
+
     def __init__(self):
         self.default = DefaultFactExtractor()
         self.kaggle = KaggleFactExtractor()

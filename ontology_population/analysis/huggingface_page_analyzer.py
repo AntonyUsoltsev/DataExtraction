@@ -1,12 +1,16 @@
-"""Hugging Face HTML analysis."""
 import hashlib
 from urllib.parse import urlparse
 
 from ..domain.models import AnalyzedPage, ContentBlock
-from .default_page_analyzer import DefaultPageAnalyzer, analyze, LABEL_CONTENT
+from main_content_detection.analyzer import analyze
+from main_content_detection.shared.labels import LABEL_CONTENT
+from .default_page_analyzer import DefaultPageAnalyzer
+from .html_utils import css_selector
 
 
 class HuggingFacePageAnalyzer(DefaultPageAnalyzer):
+    """Выделяет карточку Hugging Face и определяет тип ресурса по URL."""
+
     @staticmethod
     def parse_url(url: str) -> tuple[str, str]:
         parsed = urlparse(url)
@@ -40,9 +44,9 @@ class HuggingFacePageAnalyzer(DefaultPageAnalyzer):
             selected = sum(len(str(node).strip()) for node in nodes if labels[id(node)] == LABEL_CONTENT)
             if total and selected / total >= 0.5:
                 text = ' '.join(tag.get_text(' ', strip=True).split())
-                blocks.append(ContentBlock(section, text, tag.name == 'p', self._selector(tag)))
+                blocks.append(ContentBlock(section, text, tag.name == 'p', css_selector(tag)))
         title_text = title.get_text(' ', strip=True)
-        title_block = ContentBlock('Title', title_text, False, self._selector(title))
+        title_block = ContentBlock('Title', title_text, False, css_selector(title))
         raw = html if isinstance(html, bytes) else html.encode('utf-8')
         return AnalyzedPage(canonical_url, kind, title_text, blocks, title_block, html,
                             hashlib.sha256(raw).hexdigest())

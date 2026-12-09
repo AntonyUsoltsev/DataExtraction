@@ -1,0 +1,1648 @@
+{
+  "annotation_scope": "Supported ontology fields only. An omitted field is NOT evaluated; [] means a reviewed absence of a representable target value. Size examples target the cited record count, not file volume. Descriptions require separate manual assessment.",
+  "status": "Dev and test adjudicated and confirmed by the project author before test evaluation; not external expert validation.",
+  "pages": [
+    {
+      "url": "https://huggingface.co/openai-community/gpt2",
+      "group": "gpt2",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "values": [
+            124000000
+          ],
+          "evidence": [
+            {
+              "value": 124000000,
+              "quote": "This is the smallest version of GPT-2, with 124M parameters."
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "text generation"
+          ],
+          "evidence": [
+            {
+              "value": "text generation",
+              "quote": "You can use the raw model for text generation or fine-tune it to a downstream task."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "sha256": "b061561ff77ea1709c76980d99b66777ba5e87d23bbcec84e1cdf8da44b3ede4",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Проверено: выбранная модель явно названа минимальной GPT-2 с 124M параметров. Генерация текста применима непосредственно; примеры последующего дообучения не добавляют задач текущей модели. Язык и лицензия модели пока вне поддержанного подмножества свойств.",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      },
+      "review_notes": " 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy."
+    },
+    {
+      "url": "https://huggingface.co/datasets/rajpurkar/squad",
+      "group": "squad",
+      "split": "dev",
+      "fields": {
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "English ( en )."
+            }
+          ]
+        },
+        "licenses": {
+          "values": [
+            "cc-by-sa-4.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc-by-sa-4.0",
+              "quote": "The dataset is distributed under the CC BY-SA 4.0 license."
+            }
+          ]
+        },
+        "dataset_size": {
+          "values": [
+            "98,169 rows"
+          ],
+          "evidence": [
+            {
+              "value": "98,169 rows",
+              "quote": "Number of rows: 98,169"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [],
+          "evidence": [],
+          "note": "Question answering has no exact supported task in this ontology. Do not substitute generic NLP."
+        }
+      },
+      "reviewed": true,
+      "sha256": "89a5116d272f48a05ef990b58d6afdc396be366c416f7a09536087b7643f7e21",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Количество в описании относится к SQuAD 1.1 и приблизительно: 100,000+. Другие числа относятся к объёму на диске и отдельным split. Question Answering присутствует в источнике; tasks=[] означает отсутствие точного соответствия в целевой онтологии, а не отсутствие реальной задачи.",
+        "human_review_required": false
+      },
+      "review_notes": "2026-12-09: after human review, dataset size is the explicit total row count of this published resource. Preserve older claims in the source; they are not interchangeable totals. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/uciml/iris",
+      "group": "iris",
+      "split": "dev",
+      "fields": {
+        "licenses": {
+          "values": [
+            "cc0-1.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc0-1.0",
+              "quote": "CC0: Public Domain"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Classify iris plants into three species in this classic dataset"
+            }
+          ]
+        },
+        "dataset_size": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicitly stated total count in the frozen page. The histogram bound and maximum Id are not record counts; multiplication is outside the annotation policy."
+        },
+        "languages": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit dataset-language declaration in the frozen source. English page prose is not language evidence."
+        }
+      },
+      "reviewed": true,
+      "sha256": "06539c0a2e39a1ad2f161535f1699c29adadca976beec861b4ba498010767e75",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Классификация указана в подзаголовке самого датасета, CC0 — в разделе License. Для получения 150 записей пришлось бы умножать 3 вида на 50 примеров или интерпретировать предпросмотр; dataset_size намеренно не размечен.",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      },
+      "review_notes": " 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy."
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/mkhoirulmustaqim/student-depression-detection-dataset",
+      "group": "student-depression",
+      "split": "dev",
+      "fields": {
+        "licenses": {
+          "values": [
+            "cc-by-sa-4.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc-by-sa-4.0",
+              "quote": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        "dataset_size": {
+          "values": [
+            "4,464 records"
+          ],
+          "evidence": [
+            {
+              "value": "4,464 records",
+              "quote": "This dataset contains 4,464 records (responses) and 13 features (12 independent variables and 1 target variable)."
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Tags Classification Tabular Universities and Colleges Exploratory Data Analysis Mental Health",
+              "section": "Tags"
+            }
+          ]
+        },
+        "languages": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit dataset-language declaration; English examples and column names alone do not establish the field under this policy."
+        }
+      },
+      "reviewed": true,
+      "sha256": "c6334c2647b96275964f16c1a5d6239f3908e2f9333a37566e5f0cf490ae4cc5",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Classification — тег самого датасета, а не рекомендованной карточки. Описание каталога сообщает 4,464 ответа и 13 столбцов; признаки в размер не включены. Это заявленное автором число, содержимое файлов не проверялось.",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      },
+      "review_notes": " 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy."
+    },
+    {
+      "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "group": "distilbert-sst2",
+      "split": "test",
+      "fields": {
+        "parameters": {
+          "values": [
+            67000000
+          ],
+          "evidence": [
+            {
+              "value": 67000000,
+              "quote": "Model size 67M params"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "text classification"
+          ],
+          "evidence": [
+            {
+              "value": "text classification",
+              "quote": "Model Type: Text Classification"
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "sha256": "565d87127a4f9bb8fe90707635a2353c674625046bc71299f2ec4fcf0825dd32",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Model Type явно указывает Text Classification. Ниже упоминаются общие сценарии базовой модели; они не обосновывают добавление задач этому дообученному checkpoint. Здесь размечено только поле задачи.",
+        "human_review_required": false
+      },
+      "category": "huggingface_model",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      },
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes."
+    },
+    {
+      "url": "https://huggingface.co/datasets/stanfordnlp/imdb",
+      "group": "imdb",
+      "split": "test",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "100,000 rows"
+          ],
+          "evidence": [
+            {
+              "value": "100,000 rows",
+              "quote": "Number of rows: 100,000"
+            }
+          ]
+        },
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "Languages: English"
+            }
+          ]
+        },
+        "licenses": {
+          "values": [],
+          "evidence": [],
+          "note": "The frozen page has no specific declared license; other/More Information Needed are placeholders, not license identifiers."
+        },
+        "tasks": {
+          "values": [
+            "text classification"
+          ],
+          "evidence": [
+            {
+              "value": "text classification",
+              "quote": "This is a dataset for binary sentiment classification containing substantially more data than previous benchmark datasets."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "sha256": "2a0c84e4a0e9966bcd38909b62ce374e37be24360025022fea5cf92d3d50ddf9",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Бинарная классификация тональности киноотзывов соответствует классификации текста. В разделах языка и лицензии карточки стоит More Information Needed; указаны разные размеры split. Эти поля оставлены неразмеченными без догадок из внешних знаний.",
+        "human_review_required": false
+      },
+      "category": "huggingface_dataset",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      },
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes."
+    },
+    {
+      "url": "https://www.kaggle.com/models/keras/mobilenetv3/keras/mobilenet_v3_large/2",
+      "group": "mobilenet-v3",
+      "split": "dev",
+      "reviewed": true,
+      "sha256": "57d8b745dd52917740400970282c69cda96d7c7868005ee509818d906c8bf1fd",
+      "resource_level": "versioned model variation",
+      "fields": {
+        "parameters": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total parameter count for the selected variation in About Variation. Do not copy a count from another preset, layer count, class count, or file size."
+        }
+      },
+      "review_notes": "Verify selected framework, variation and version in Model Variations. The shared family card is not evidence for the selected parameter count. Model license is not scored: the implemented license property applies to datasets only. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Выбранные вариация и версия сверены с блоком Model Variations. В About Variation общее число параметров не указано. Число слоёв и параметры соседнего preset не являются доказательством. Оба провайдера относятся к одному семейству и остаются в dev.",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters"
+        ],
+        "omitted_fields": {
+          "tasks": "Family-level Image Classification tag does not establish a task for the selected base/backbone variation. No exact supported task can be selected unambiguously; do not score as absence."
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/mobilenet-v3/tensorFlow2/large-075-224-classification/1",
+      "group": "mobilenet-v3",
+      "split": "dev",
+      "reviewed": true,
+      "sha256": "565534982ef9f15f3d524c7bf2e7c8a324dcd4dae97e64971da8b8b9dae147c9",
+      "resource_level": "versioned model variation",
+      "fields": {
+        "parameters": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total parameter count for the selected variation in About Variation. Do not copy a count from another preset, layer count, class count, or file size."
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Imagenet (ILSVRC-2012-CLS) classification with MobileNet V3 large (depth multiplier 0.75)."
+            }
+          ]
+        }
+      },
+      "review_notes": "Verify selected framework, variation and version in Model Variations. The shared family card is not evidence for the selected parameter count. Model license is not scored: the implemented license property applies to datasets only. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "self-audit of draft annotations",
+        "date": "2026-12-03",
+        "status": "superseded_by_confirmed_adjudication",
+        "notes": "Выбранные вариация и версия сверены с блоком Model Variations. В About Variation общее число параметров не указано. Число слоёв и параметры соседнего preset не являются доказательством. Оба провайдера относятся к одному семейству и остаются в dev.",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/google/vit-base-patch16-224",
+      "group": "vit",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "values": [
+            86600000
+          ],
+          "evidence": [
+            {
+              "value": 86600000,
+              "quote": "Model size 86.6M params"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "You can use the raw model for image classification."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "sha256": "7372e9e044c087ebf5e47afa4ef023cc902a931230801e26d05c72041f74a710",
+      "review_notes": "Parameter count is the published rounded Safetensors badge (86.6M), normalized as reported, not an independently measured exact tensor count. It lies outside the model card; do not mark it absent just because the current scope misses it. Training image counts and class counts are not parameters. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "superseded_by_confirmed_adjudication",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/openai/whisper-small",
+      "group": "whisper",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "values": [
+            244000000
+          ],
+          "evidence": [
+            {
+              "value": 244000000,
+              "quote": "small 244 M ✓ ✓"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "recognition"
+          ],
+          "evidence": [
+            {
+              "value": "recognition",
+              "quote": "Whisper is a pre-trained model for automatic speech recognition (ASR) and speech translation."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "sha256": "3658d702097deacd1e9e0bdbe3604a6b741d8b7d2620487b57c09d118c8fb4da",
+      "review_notes": "Use the small row of the Size/Parameters table, selected by the URL. Other rows describe other checkpoints. Prefer this explicit row over the coarser 0.2B badge. Recognition represents ASR in the supported ontology; speech translation has no exact supported task. Classification mentioned only as an unevaluated fine-tuning possibility is not a task of this checkpoint. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "superseded_by_confirmed_adjudication",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10",
+      "group": "cifar10",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "60,000 rows"
+          ],
+          "evidence": [
+            {
+              "value": "60,000 rows",
+              "quote": "Number of rows: 60,000"
+            }
+          ]
+        },
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "Languages English"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "The goal of this task is to classify a given image into one of 10 classes."
+            }
+          ]
+        },
+        "licenses": {
+          "values": [],
+          "evidence": [],
+          "note": "License metadata says unknown and the licensing section is a placeholder, not a declared license."
+        }
+      },
+      "reviewed": true,
+      "sha256": "c03854135b0a6fa79caecb151af2186e1d62ac661204356a2b18e89ff7fd1a88",
+      "review_notes": "60,000 is explicitly the total image count; 6,000 per class and train/test counts are not alternative totals. Size is normalized to quantity and unit, excluding image dimensions. Language English is explicitly declared by the card despite the image modality. 2026-12-09: after human review, dataset size is the explicit total row count of this published resource. Preserve older claims in the source; they are not interchangeable totals. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "superseded_by_confirmed_adjudication",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/fancyzhx/ag_news",
+      "group": "ag-news",
+      "split": "dev",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "127,600 rows"
+          ],
+          "evidence": [
+            {
+              "value": "127,600 rows",
+              "quote": "Number of rows: 127,600"
+            }
+          ]
+        },
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "Languages: English"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "text classification"
+          ],
+          "evidence": [
+            {
+              "value": "text classification",
+              "quote": "It is used as a text classification benchmark"
+            }
+          ]
+        },
+        "licenses": {
+          "values": [],
+          "evidence": [],
+          "note": "License metadata is unknown; Licensing Information says More Information Needed. Neither is a license."
+        }
+      },
+      "reviewed": true,
+      "sha256": "36a06e4222f45cec60e7a14faa0cef9b40bafd93147163bb2e463c13d0a1252e",
+      "review_notes": "Exact row count and language are visible page metadata outside the dataset card. The million-article AG corpus is a parent source, not this derived AG News dataset. The 128k viewer summary is rounded; use the explicit 127,600 total without summing splits. Omit parent-corpus uses such as clustering from tasks of the derived dataset. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "superseded_by_confirmed_adjudication",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/andrewmvd/heart-failure-clinical-data",
+      "group": "heart-failure-clinical",
+      "split": "dev",
+      "fields": {
+        "licenses": {
+          "values": [
+            "cc-by-4.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc-by-4.0",
+              "quote": "CC BY 4.0"
+            }
+          ]
+        },
+        "dataset_size": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total patient/record count in the saved rendered HTML. Do not infer the familiar 299 from prior knowledge or sum histogram bins; 12 features, 13 columns and file bytes are not record counts."
+        },
+        "languages": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit statement of dataset language; English prose and column names alone do not establish it."
+        }
+      },
+      "reviewed": true,
+      "sha256": "809fe6ff305d4e841ab56e2f5944303d746a4ea3bf4e2c710f81a65b2adc2ff5",
+      "review_notes": "Mortality prediction is stated, but classification versus regression/forecasting is not explicit: tasks is intentionally unannotated. Related notebook titles are not task evidence for this dataset. Dataset license is CC BY 4.0; splash artwork attribution is separate. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "superseded_by_confirmed_adjudication",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses"
+        ],
+        "omitted_fields": {
+          "tasks": "Mortality prediction is stated, but the supported task cannot be selected unambiguously from this frozen source. Do not treat uncertainty as an absent task."
+        }
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/efficientnet/tensorFlow1/b0-classification/1",
+      "group": "efficientnet",
+      "split": "dev",
+      "fields": {
+        "parameters": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total parameter count in About Variation for the selected checkpoint."
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Imagenet (ILSVRC-2012-CLS) classification with EfficientNet-B0."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "sha256": "047e089fa2ee55497859ba03146e3dec6b7815c3896dd891ef6e10dd3cb7e9f3",
+      "review_notes": "Selected TensorFlow1 b0-classification version 1. Do not copy model sizes from other variations or external knowledge. The model license is outside the supported dataset-license property. 2026-12-09: adjudication confirmed by project author; see review metadata and annotation_policy.",
+      "agent_review": {
+        "reviewer": "Codex",
+        "kind": "draft annotation from frozen HTML, independent of extraction output",
+        "date": "2026-12-04",
+        "status": "superseded_by_confirmed_adjudication",
+        "human_review_required": false
+      },
+      "review": {
+        "reviewer": "Антон Усольцев",
+        "date": "2026-12-09",
+        "role": "project author",
+        "source": "reviews/dev_2026-12-09.json",
+        "source_sha256": "b6bec0ce0d390d1dcc55176437eb9f122e1c23aa30aaebebc4a11f4729901df1",
+        "adjudicator": "Codex",
+        "confirmation": "Source-based corrections and omissions confirmed by Anton Usoltsev in chat on 2026-12-09.",
+        "independence": "Author annotation and confirmed adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/microsoft/resnet-50",
+      "group": "resnet",
+      "split": "test",
+      "category": "huggingface_model",
+      "fields": {
+        "parameters": {
+          "values": [
+            25600000
+          ],
+          "evidence": [
+            {
+              "value": 25600000,
+              "quote": "Model size 25.6M params"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "You can use the raw model for image classification."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "3d38ecb211233758593ea1851e498a1b27d20627feefa7bfb4a8a2ad8b46c1f4",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/EleutherAI/pythia-70m",
+      "group": "pythia",
+      "split": "test",
+      "category": "huggingface_model",
+      "fields": {
+        "parameters": {
+          "values": [
+            70426624
+          ],
+          "evidence": [
+            {
+              "value": 70426624,
+              "quote": "current Pythia suffix old suffix total params non-embedding params 70M 19M 70,426,624 18,915,328"
+            }
+          ],
+          "source_conflict": {
+            "badge_value": 95600000,
+            "badge_quote": "Model size 95.6M params",
+            "resolution": "The author explicitly selected the total-params table value before test evaluation. The badge conflict is preserved; this is not ordinary rounding."
+          }
+        },
+        "tasks": {
+          "values": [
+            "text generation"
+          ],
+          "evidence": [
+            {
+              "value": "text generation",
+              "quote": "For example, the model may generate harmful or offensive text."
+            }
+          ],
+          "note": "The research purpose and deployment cautions do not remove the explicitly described text-generation capability."
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "830a3c1aa8d1af8ce084c37550dbed0fa10f33a461ae9c1fcef20a3ad12443c4",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/ylecun/mnist",
+      "group": "mnist",
+      "split": "test",
+      "category": "huggingface_dataset",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "70,000 rows"
+          ],
+          "evidence": [
+            {
+              "value": "70,000 rows",
+              "quote": "Number of rows: 70,000"
+            }
+          ]
+        },
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "Languages: English"
+            }
+          ]
+        },
+        "licenses": {
+          "values": [
+            "mit"
+          ],
+          "evidence": [
+            {
+              "value": "mit",
+              "quote": "Licensing Information MIT Licence"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Supported Tasks and Leaderboards image-classification"
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "2e5158682600b8827412e704fee8fa81af0f6579d2218c20d265f5d4e0510cee",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/PolyAI/banking77",
+      "group": "banking77",
+      "split": "test",
+      "category": "huggingface_dataset",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "13,083 rows"
+          ],
+          "evidence": [
+            {
+              "value": "13,083 rows",
+              "quote": "Number of rows: 13,083"
+            }
+          ]
+        },
+        "languages": {
+          "values": [
+            "en"
+          ],
+          "evidence": [
+            {
+              "value": "en",
+              "quote": "Languages: English"
+            }
+          ]
+        },
+        "licenses": {
+          "values": [
+            "cc-by-4.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc-by-4.0",
+              "quote": "Licensing Information Creative Commons Attribution 4.0 International"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "text classification"
+          ],
+          "evidence": [
+            {
+              "value": "text classification",
+              "quote": "Supported Tasks and Leaderboards Intent classification, intent detection"
+            },
+            {
+              "value": "text classification",
+              "quote": "Dataset composed of online banking queries annotated with their corresponding intents."
+            }
+          ],
+          "note": "The classified objects are online banking queries; use the supported text-classification concept."
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "6bec4a187561b67ce3627f82e57aa57e1ad6d950a03fd91521c24a5b348cdbdc",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/uciml/mushroom-classification",
+      "group": "mushroom",
+      "split": "test",
+      "category": "kaggle_dataset",
+      "fields": {
+        "dataset_size": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit overall record count in the frozen source under the agreed policy. Histogram bounds and per-column counts are not an overall row counter; no sums or maximum-Id inference are allowed. Additional live UI observations are not substituted for the frozen input."
+        },
+        "languages": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit dataset-language declaration in the frozen source. English descriptions/examples or numeric/coded content alone do not establish this property under the agreed evidence policy."
+        },
+        "licenses": {
+          "values": [
+            "cc0-1.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc0-1.0",
+              "quote": "License CC0: Public Domain"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Mushroom Classification"
+            },
+            {
+              "value": "classification",
+              "quote": "Attribute Information: (classes: edible=e, poisonous=p)"
+            }
+          ],
+          "note": "Edible/poisonous categorical classes confirm the task together with the explicit resource title."
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "2c87408589a54837551662aa958f8a38b2ff03057383ab72e967999e73365005",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/zynicide/wine-reviews",
+      "group": "wine-reviews",
+      "split": "test",
+      "category": "kaggle_dataset",
+      "fields": {
+        "dataset_size": {
+          "values": [
+            "130000 reviews"
+          ],
+          "evidence": [
+            {
+              "value": "130000 reviews",
+              "quote": "Wine Reviews 130k wine reviews with variety,"
+            }
+          ],
+          "note": "Publisher headline quantity as reported (130k wine reviews), not a sum of the 130k/150k/JSON files and not an independently measured exact CSV count. The frozen normalizer does not support reviews; do not omit this correct target because of that limitation."
+        },
+        "languages": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit dataset-language declaration in the frozen source. English descriptions/examples or numeric/coded content alone do not establish this property under the agreed evidence policy."
+        },
+        "licenses": {
+          "values": [
+            "cc-by-nc-sa-4.0"
+          ],
+          "evidence": [
+            {
+              "value": "cc-by-nc-sa-4.0",
+              "quote": "License CC BY-NC-SA 4.0"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "text classification"
+          ],
+          "evidence": [
+            {
+              "value": "text classification",
+              "quote": "I plan to use deep learning to predict the wine variety using words in the description/review."
+            }
+          ],
+          "note": "Categorical wine variety is inferred from review text; the accepted task is text classification, not forecasting."
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "10626bbee3aea48a1628d6c3136745f2832968b0bf34a752400b8c57a2bbd37f",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/heptapod/titanic",
+      "group": "titanic",
+      "split": "test",
+      "category": "kaggle_dataset",
+      "fields": {
+        "dataset_size": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit overall record count in the frozen source under the agreed policy. Histogram bounds and per-column counts are not an overall row counter; no sums or maximum-Id inference are allowed. Additional live UI observations are not substituted for the frozen input."
+        },
+        "languages": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit dataset-language declaration in the frozen source. English descriptions/examples or numeric/coded content alone do not establish this property under the agreed evidence policy."
+        },
+        "licenses": {
+          "values": [
+            "Database: Open Database, Contents: Database Contents"
+          ],
+          "evidence": [
+            {
+              "value": "Database: Open Database, Contents: Database Contents",
+              "quote": "License Database: Open Database, Contents: Database Contents"
+            }
+          ]
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Suited for binary logistic regression"
+            },
+            {
+              "value": "classification",
+              "quote": "Moved the 'Survived' attribute to the last column."
+            }
+          ],
+          "note": "Binary logistic regression is the classification algorithm here; do not map the algorithm name to the regression task."
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "dfa52f3ddf5e639cb98ce24760f93c6087f68d222c5b37c10cdb429f3aeeaf9d",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "dataset_size",
+          "languages",
+          "licenses",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1",
+      "group": "inception",
+      "split": "test",
+      "category": "kaggle_model",
+      "fields": {
+        "parameters": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total parameter count for this selected variation in the frozen source. File volume, embedding dimensions and layer counts are not parameter counts. Absence confirmed by the author."
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Imagenet (ILSVRC-2012-CLS) classification with Inception V3."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "7245c198442e410e5948476cbe206196c0724507ca7cbc5d3f65139f2584fb73",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1",
+      "group": "resnet",
+      "split": "test",
+      "category": "kaggle_model",
+      "fields": {
+        "parameters": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total parameter count for this selected variation in the frozen source. File volume, embedding dimensions and layer counts are not parameter counts. Absence confirmed by the author."
+        },
+        "tasks": {
+          "values": [
+            "classification"
+          ],
+          "evidence": [
+            {
+              "value": "classification",
+              "quote": "Imagenet (ILSVRC-2012-CLS) classification with ResNet V2 50."
+            }
+          ]
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "54df781f75f05c16ea8d41209853fef975639df215cd49f23a8ebed06675b8d4",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters",
+          "tasks"
+        ],
+        "omitted_fields": {}
+      }
+    },
+    {
+      "url": "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2",
+      "group": "universal-sentence-encoder",
+      "split": "test",
+      "category": "kaggle_model",
+      "fields": {
+        "parameters": {
+          "values": [],
+          "evidence": [],
+          "note": "No explicit total parameter count for this selected variation in the frozen source. File volume, embedding dimensions and layer counts are not parameter counts. Absence confirmed by the author."
+        }
+      },
+      "reviewed": true,
+      "review_notes": "Test annotations adjudicated against the frozen HTML and confirmed by the author on 2026-12-10, without consulting extraction outputs. See review and per-field notes.",
+      "sha256": "b144dc0433ff258c7d69f150b3f1170383d8d0056371057fa21b700a84072918",
+      "review": {
+        "reviewer": "Anton U",
+        "role": "project author",
+        "date": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "adjudicator": "Codex",
+        "confirmation": "The author selected Pythia 70,426,624 in chat and then explicitly accepted the listed task mappings and absence decisions before test evaluation.",
+        "independence": "Author annotation and confirmed source-based adjudication; not external expert review.",
+        "scored_fields": [
+          "parameters"
+        ],
+        "omitted_fields": {
+          "tasks": "The variation outputs embeddings. Quoted classification/clustering examples describe use with downstream models; the author accepted leaving this ambiguous task field unscored rather than annotating a negative."
+        }
+      }
+    }
+  ],
+  "annotation_policy": {
+    "unit": "Факт: URL ресурса + поддержанное свойство онтологии + нормализованное значение. Для моделей Kaggle выбирайте URL конкретной вариации и версии. Общий заголовок семейства не является идентификатором вариации.",
+    "source": "Размечайте сохранённый HTML с указанным SHA256. Цитата должна подтверждать значение именно этого ресурса. Для вариации Kaggle проверяйте раздел About Variation и выбранные framework/variation/version.",
+    "states": "У размеченного поля перечислите все правильные значения. values=[] означает проверенное отсутствие значения в целевой области. Неоднозначное, неприменимое или ещё не проверенное поле пропустите и поясните в review_notes. Не кодируйте неизвестное пустым списком.",
+    "tasks": "Выбирайте наиболее конкретную поддержанную задачу онтологии. Названия бенчмарков задачами не являются. Для Question Answering точного соответствия нет: не подменяйте его общей обработкой языка. Классификация изображений соответствует общей classification, а не text classification.",
+    "parameters": "Только явно указанное общее число параметров выбранной модели. Исключайте активные параметры, базовые и соседние модели, число слоёв и классов. Не выводите количество из имени вариации. Подтверждённое большое число остаётся в эталоне извлечения, даже если xsd:int мешает записи в RDF. Normalize published K/M/B counts as reported; a rounded badge is not a separately measured exact count. Prefer an explicit selected-checkpoint count over a coarser family/badge approximation; document the choice.",
+    "size": "Оцениваем явно указанное количество записей опубликованного ресурса. Приоритет: явный общий счётчик строк, затем однозначное общее количество в описании. Сохраняйте единицы, приблизительность, версию или split. Размер файла, границы значений столбца и число признаков не являются числом записей. Не вычисляйте суммы. Если общее количество не указано и нельзя выбрать одну область, пропустите поле с пояснением.",
+    "normalization": "Известные лицензии записывайте единым идентификатором, языки — en/ru, синонимы задач — одним понятием онтологии. Дубликаты не учитывайте. В цитате сохраняйте оригинальное написание.",
+    "descriptions": "Описание не входит в exact-match F1. Вручную проверяйте принадлежность ресурсу, подтверждение содержания источником и содержательность: меню, лицензия и Yes/No не заменяют описание модели.",
+    "review": "Перед reviewed=true проверьте правильность и полноту каждого поля. Проверяйте цитаты на сохранённом снимке: живой сайт может измениться. Укажите проверившего и дату в review_notes. Не настраивайте реализацию по test.",
+    "limits": "24 pages: 12 confirmed dev and 12 confirmed test, three per platform/resource category in each split. ResNet variants share one test group; MobileNet variants share one dev group. Test was not used for tuning.",
+    "languages": "Use an explicit declaration of dataset language, including page language metadata. English prose or column names alone do not establish it. If no declaration is present in the frozen source, annotate absence under this evidence policy; explicitly ambiguous applicability may remain unscored with a note."
+  },
+  "extraction_policy": {
+    "dataset_size": "Extract the explicitly stated record/example count of THIS published resource. Prefer an explicit overall row counter over a count in the card description; otherwise use a clearly stated overall count. Exclude file/disk volume, column counts, histogram bounds and arithmetic sums. Preserve units, version/split and approximate bounds; if a single scope cannot be selected, omit the scalar field."
+  },
+  "reference_revision": {
+    "date": "2026-12-09",
+    "previous_sha256": "a4f5e4ce23e5387d8913a548205fb739582fff34d0a385c82fe62822af989e7c",
+    "previous": "versions/gold_2026-12-09_before_adjudication.json",
+    "human_review": "reviews/dev_2026-12-09.json",
+    "decision": "Dev adjudication confirmed by project author. Prefer explicit selected-model parameter counts over coarse badges; reject neighboring presets and histogram bounds; use explicit language metadata and most specific supported tasks. Omit ambiguous tasks for Keras MobileNet and Heart Failure.",
+    "added_negative_fields": [
+      {
+        "group": "iris",
+        "field": "dataset_size"
+      },
+      {
+        "group": "iris",
+        "field": "languages"
+      },
+      {
+        "group": "student-depression",
+        "field": "languages"
+      }
+    ],
+    "test_review_updates": [
+      {
+        "recorded_on": "2026-12-10",
+        "source": "reviews/test_2026-12-10.json",
+        "source_sha256": "506a504b47f875b8cef315398c842d84caf876546736c59b8a4ca8350e61dc80",
+        "changes": [
+          "Pythia parameters: 70,426,624 from explicit chat choice",
+          "IMDB language: en from second submitted JSON"
+        ],
+        "status": "Partial adjudication only; task corrections and other uncertain/pending fields remain unconfirmed."
+      }
+    ],
+    "test_adjudication": {
+      "date": "2026-12-10",
+      "previous_sha256": "1983d855c3d1ffed47df4d2c2d38ce86573dccbcc8845593693ec2b61f07b1da",
+      "previous": "versions/gold_2026-12-10_before_test_adjudication.json",
+      "human_review": "reviews/test_2026-12-10.json",
+      "confirmation": "Author accepted all listed adjudication decisions in chat before viewing test extraction results."
+    }
+  },
+  "test_protocol": {
+    "date": "2026-12-09",
+    "status": "annotations_confirmed_ready",
+    "method": {
+      "source_sha256": {
+        "evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evaluation/block_analysis.py": "dfd16715168f153983e37821934901f9c749c5a1b07c5901812071833a1df606",
+        "evaluation/dataset.py": "d5c4a95d39bc7c3de2fd66090feedd1f050666136852a544e3c13a1f9594e1c2",
+        "evaluation/evaluate.py": "24400c9ee872f6452475ee9ca29229ddfc9929b99ad8ab9ae90870485b6cde4e",
+        "evaluation/metrics.py": "f6cd61dbeea19f07faddb9dc150ae582acab454dbba3998ada61bf4613420e01",
+        "evaluation/protocol.py": "38b5f3c81f8378db303841b7a42fe710af65515dd2888f41efb5e2629a0c4b23",
+        "evaluation/report.py": "ad822fe1f6f43d1b7038fb923df2b1e83fb52477afc7331e1bad18d1aac18f01",
+        "evaluation/review.py": "8c63b353b223153597a0aad38056529ea040f981e6121e9b17679e2edaad6a60",
+        "evaluation/review_comparison.py": "0d2b75dcc08fe0443d46babc9c0eb061f078c33ad4a3c1af4ee9bb45b8e8abfe",
+        "evaluation/review_form.py": "39b09667bcf9fa81a6c5e1db2440b42540debbef44cb1c4d9f7effb6d50dba53",
+        "evaluation/runner.py": "87acaf6fa011556ae54b520af58356257dedbaf6ecd806a69c2acd200cdcc8a5",
+        "evaluation/value_canonicalizer.py": "5038cb744931e26779dc4750727591fa806e41d7d80ebb748c9f0402a9e8b831",
+        "ontology_population/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/audit_ontology.py": "fd612415fdd93a26a229646d6379623f4035b7bbf9057510758387f77f7867d9",
+        "ontology_population/configuration.py": "4e4b0cd2edf67cf37f87e2f035c4148af7829fb48a511c3939052af7b6a646bc",
+        "ontology_population/console.py": "f0d3e78233d4a1729a16d86c4751bd42eeb30895073028a3c4e6f99a79c6500a",
+        "ontology_population/evaluate.py": "94d50199a9abffdb695db5a078e8c14850e8b28317d98aee9205a8b2351af675",
+        "ontology_population/from_url.py": "c7dfd6b570819f4ffb54481a6debd5e5d691a649e041059dcb45579a8b014c5c",
+        "ontology_population/population_service.py": "01b7385e8187051a5f78212152e419cd7cd0201f5985b6f280d1aee7a5b30371",
+        "ontology_population/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/analysis/content_preprocessor.py": "3e9c7b748ac5e005e1225d6f979995474c4fa6197bfb766756ab28b34fcacdb6",
+        "ontology_population/analysis/default_page_analyzer.py": "9f8efbd604f893c2a71e7ceac814ef606364f9cab8b4158915d7ba385c542e75",
+        "ontology_population/analysis/html_block_extractor.py": "f73c269fac11c8c665be290da1a9528ba8b05b658647aadca515270488848fa4",
+        "ontology_population/analysis/html_utils.py": "675bd0174cf09387fec37dd04657d072de23115ffcbda4efa625332b6bb2d404",
+        "ontology_population/analysis/huggingface_page_analyzer.py": "8908559946d67842fb6ecb4cdfb5a7f2e6841e047cd2b45b275532abcf8d04cc",
+        "ontology_population/analysis/kaggle_page_analyzer.py": "e6dfb1b5ff8d3ace0647dbc344fcfb4a8b58ec05c403aed7a99909088b4a591b",
+        "ontology_population/analysis/page_analyzer.py": "9be4d7d9411948af913fe4c32b6bfefc117b09d39c319bfdf588cfdf6826916a",
+        "ontology_population/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/domain/models.py": "786b8c4e58671696dc4bc79337d3fb2265b7b50a94c1ef74ecd204a93713456f",
+        "ontology_population/extraction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/extraction/dataset_size_normalizer.py": "07bc592607e52292a9d546373e0376e292c92b71ffa08dc9aabdcd4e40117d8f",
+        "ontology_population/extraction/default_fact_extractor.py": "60598998106df649b551014179b8aa253b4b5ec61c7c84f3b8ca19738405a638",
+        "ontology_population/extraction/fact_extractor.py": "210315d429cfd0098824abf2600aae89fc96d297d6411a0aadf3d16525f62360",
+        "ontology_population/extraction/fact_normalizer.py": "359c9d3bb6cb9fa8d10d63d032c93dbfcd38b1bdc48802b054ca666e0639d2a5",
+        "ontology_population/extraction/fact_validator.py": "68f92cd12928985a12c4fd700aea603288d90e72eb817177d258c6296086da0b",
+        "ontology_population/extraction/huggingface_fact_extractor.py": "1f84c66689426d6ef795e7b60468974021c4ea6502f7987b51270995541dd423",
+        "ontology_population/extraction/kaggle_fact_extractor.py": "3631509d431fe8b037d739508f1f62838ef618901e45659909dcd0a12cf2e937",
+        "ontology_population/extraction/llm_fact_extractor.py": "475cd3e3dc984587e614743d4b6e964e8de55b84c2655e960d8374f4ec66515b",
+        "ontology_population/extraction/routerai_client.py": "a5c4c3265f784bde820aba77d2fedd5adcfa881fe305f8c14c4f2740890777e6",
+        "ontology_population/rdf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ontology_population/rdf/repository.py": "cd8f135dc79f567fdb39a635d8f9cf97c2e3ffda96486b4c70a1f352a0242f56",
+        "main_content_detection/__init__.py": "bcbf3ea4b83680c86701eabe098e0ec21c75f3b6bcd3dfc60e512b696749175b",
+        "main_content_detection/analyzer.py": "0bfe7b694315b41be758c027a5f9d6d38f9c253e40d4390abbb0dd0dda25b6bf",
+        "main_content_detection/run_experiments.py": "3a258be4c654f38ad8402c330ce2c9a6f2197914fe4a343282142d233dbb541a",
+        "main_content_detection/methods/__init__.py": "8a975e2f6c16835f73dc7f6192d94521b341b7370d60b48a8fea7da9eef9547d",
+        "main_content_detection/methods/logistic_regression.py": "50feaa71efc56fe932406de4fe6c8b748f5ddccf7e87cd54bdecd3e11397a34c",
+        "main_content_detection/methods/readability.py": "70b0ddd77ccbf36cea63183109599842a6dbb11abbf5c088acb7be3d0a0f20e3",
+        "main_content_detection/methods/trafilatura.py": "0057b368ee4c9f04af85b037aee2ca5a90b2230bf2197d18b4f6915f14ac0207",
+        "main_content_detection/shared/__init__.py": "3f964ace0a520fd5e733f72c562fa9577bcc2eec395d0227c1b172a84f5e10b7",
+        "main_content_detection/shared/dataset.py": "9a97e447fa0f74777e0d35d51324d694b1f26b9299f40684f1f9219db00a31d3",
+        "main_content_detection/shared/evaluation.py": "8649e760cd9bea8639ce751765bfaf7ea29b9f7233e283c0b2d0cf0b90fd091c",
+        "main_content_detection/shared/extractor_protocol.py": "45df18d295afd46a1dbb4d211408af7409f2d78dcdd3234a95b08ffb86a955e4",
+        "main_content_detection/shared/features.py": "6a1c916d5c46f66518ef2489e473627ff4d9ac198c3f817e54b28bfa3605efdf",
+        "main_content_detection/shared/labels.py": "21e678e28b10cc9e755df54c723402f4257569580cb77078482c1ec11c539cb5",
+        "main_content_detection/shared/leaves.py": "4ea47694d64b8532b25e163993d237399d3f1ced93e4213db4695138726dc6d3",
+        "main_content_detection/tools/discover_labels.py": "c1b89a4492e5c95e926acd2d53065c5b56ebc8b60426e0a05edf723e4158694b"
+      },
+      "ontology_sha256": "8fddbbd38fa9bffe3771660a72d2206e56e0895ca52ede37dfb9ec27631ea183",
+      "lr_sha256": "2d8599d3870fc45a38ff9f470decb109b089733e8bbb3413da34d8f5704fa0b5",
+      "extraction": {
+        "engine": "routerai",
+        "model": "qwen/qwen3-30b-a3b-instruct-2507",
+        "base_url": "https://routerai.ru/api/v1",
+        "max_tokens": 2000,
+        "max_chars": 16000,
+        "max_blocks": 40,
+        "use_lr": true,
+        "max_block_chars": 2000
+      },
+      "profiles": {
+        "default": {
+          "kind": "unknown",
+          "render_js": false,
+          "content_selector": "main, article",
+          "title_selector": "h1"
+        },
+        "kaggle": {
+          "render_js": true,
+          "content_selector": "body",
+          "title_selector": "h1"
+        }
+      },
+      "extraction_policy": {
+        "dataset_size": "Extract the explicitly stated record/example count of THIS published resource. Prefer an explicit overall row counter over a count in the card description; otherwise use a clearly stated overall count. Exclude file/disk volume, column counts, histogram bounds and arithmetic sums. Preserve units, version/split and approximate bounds; if a single scope cannot be selected, omit the scalar field."
+      }
+    },
+    "method_sha256": "a5c297cd6bbc2e321c0fa09c809b52169b55a493c24be000ae61902a3b08202b",
+    "selection": [
+      {
+        "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+        "group": "distilbert-sst2"
+      },
+      {
+        "url": "https://huggingface.co/datasets/stanfordnlp/imdb",
+        "group": "imdb"
+      },
+      {
+        "url": "https://huggingface.co/microsoft/resnet-50",
+        "group": "resnet"
+      },
+      {
+        "url": "https://huggingface.co/EleutherAI/pythia-70m",
+        "group": "pythia"
+      },
+      {
+        "url": "https://huggingface.co/datasets/ylecun/mnist",
+        "group": "mnist"
+      },
+      {
+        "url": "https://huggingface.co/datasets/PolyAI/banking77",
+        "group": "banking77"
+      },
+      {
+        "url": "https://www.kaggle.com/datasets/uciml/mushroom-classification",
+        "group": "mushroom"
+      },
+      {
+        "url": "https://www.kaggle.com/datasets/zynicide/wine-reviews",
+        "group": "wine-reviews"
+      },
+      {
+        "url": "https://www.kaggle.com/datasets/heptapod/titanic",
+        "group": "titanic"
+      },
+      {
+        "url": "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1",
+        "group": "inception"
+      },
+      {
+        "url": "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1",
+        "group": "resnet"
+      },
+      {
+        "url": "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2",
+        "group": "universal-sentence-encoder"
+      }
+    ],
+    "selection_sha256": "15c8b8d2f804bc49c6c1efcfdf1aa0f9a1ea196b3306132ea629a3b162f80393",
+    "snapshot_sha256": {
+      "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english": "565d87127a4f9bb8fe90707635a2353c674625046bc71299f2ec4fcf0825dd32",
+      "https://huggingface.co/datasets/stanfordnlp/imdb": "2a0c84e4a0e9966bcd38909b62ce374e37be24360025022fea5cf92d3d50ddf9",
+      "https://huggingface.co/microsoft/resnet-50": "3d38ecb211233758593ea1851e498a1b27d20627feefa7bfb4a8a2ad8b46c1f4",
+      "https://huggingface.co/EleutherAI/pythia-70m": "830a3c1aa8d1af8ce084c37550dbed0fa10f33a461ae9c1fcef20a3ad12443c4",
+      "https://huggingface.co/datasets/ylecun/mnist": "2e5158682600b8827412e704fee8fa81af0f6579d2218c20d265f5d4e0510cee",
+      "https://huggingface.co/datasets/PolyAI/banking77": "6bec4a187561b67ce3627f82e57aa57e1ad6d950a03fd91521c24a5b348cdbdc",
+      "https://www.kaggle.com/datasets/uciml/mushroom-classification": "2c87408589a54837551662aa958f8a38b2ff03057383ab72e967999e73365005",
+      "https://www.kaggle.com/datasets/zynicide/wine-reviews": "10626bbee3aea48a1628d6c3136745f2832968b0bf34a752400b8c57a2bbd37f",
+      "https://www.kaggle.com/datasets/heptapod/titanic": "dfa52f3ddf5e639cb98ce24760f93c6087f68d222c5b37c10cdb429f3aeeaf9d",
+      "https://www.kaggle.com/models/google/inception-v3/tensorFlow2/classification/1": "7245c198442e410e5948476cbe206196c0724507ca7cbc5d3f65139f2584fb73",
+      "https://www.kaggle.com/models/google/resnet-v2/tensorFlow2/50-classification/1": "54df781f75f05c16ea8d41209853fef975639df215cd49f23a8ebed06675b8d4",
+      "https://www.kaggle.com/models/google/universal-sentence-encoder/tensorFlow1/universal-sentence-encoder/2": "b144dc0433ff258c7d69f150b3f1170383d8d0056371057fa21b700a84072918"
+    },
+    "selection_basis": "Three resources per platform/type category; URLs selected before extraction results. No LLM results were used to select or reject pages.",
+    "exposure": "Candidate URLs were checked for availability, so discovery text was visible to the developer. This is a new-resource holdout, not a fully unseen dataset or an external expert study.",
+    "previous_method_sha256": "9f04a5cc5cbd13fc09f3ed976e8dbcbe3a709911f7d8b994b418d47ac47dc2d9",
+    "revision_reason": "Before any test annotations or extraction, added the same test guard to saved-response replay. No test extraction results were used; frozen snapshots and selection are unchanged.",
+    "category_counts": {
+      "huggingface_model": 3,
+      "huggingface_dataset": 3,
+      "kaggle_model": 3,
+      "kaggle_dataset": 3
+    },
+    "annotation_confirmation": {
+      "date": "2026-12-10",
+      "reviewer": "Anton U",
+      "source": "reviews/test_2026-12-10.json",
+      "test_fields": 35,
+      "test_positive_facts": 26,
+      "omitted": "Universal Sentence Encoder tasks remain unscored; no other field was dropped based on method limitations."
+    }
+  }
+}

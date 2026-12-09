@@ -11,10 +11,10 @@ from bs4 import BeautifulSoup
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from shared.dataset import PageRecord
-from shared.evaluation import MethodResult
-from shared.features import FEATURE_DIM, extract_leaf_features
-from shared.labels import LABEL_BOILERPLATE, LABEL_CONTENT, label_for_text_leaf
+from ..shared.dataset import PageRecord
+from ..shared.evaluation import MethodResult
+from ..shared.features import FEATURE_DIM, extract_leaf_features
+from ..shared.labels import LABEL_BOILERPLATE, LABEL_CONTENT, label_for_text_leaf
 
 METHOD_NAME = "LR + DOM-признаки"
 

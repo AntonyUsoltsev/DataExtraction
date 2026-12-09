@@ -1,4 +1,3 @@
-"""Один ограниченный запрос к RouterAI, без автоматических повторов."""
 import json
 import os
 from urllib.parse import urlparse
@@ -7,6 +6,8 @@ from openai import OpenAI, APIConnectionError, APIStatusError, APIResponseValida
 
 
 class RouterAIClient:
+    """Выполняет один JSON-запрос через OpenAI SDK; ключ читает из окружения, запросы не повторяет."""
+
     def __init__(self, model, base_url='https://routerai.ru/api/v1', max_tokens=2000):
         self.model = model
         self.base_url = base_url.rstrip('/')
@@ -46,7 +47,7 @@ class RouterAIClient:
         except APIConnectionError:
             raise ValueError('RouterAI: ошибка соединения или таймаут; автоматического повтора нет') from None
         except APIStatusError as error:
-            raise ValueError(f'RouterAI: HTTP {error.status_code}. Проверьте ключ, баланс, ID модели и поддержку JSON') from None
+            raise ValueError(self._status_message(error.status_code)) from None
         except APIResponseValidationError:
             raise ValueError('RouterAI вернул ответ неожиданного формата') from None
         try:
@@ -59,3 +60,16 @@ class RouterAIClient:
         usage = response.usage
         print(f'RouterAI: токенов запроса {usage.prompt_tokens if usage else "?"}, ответа {usage.completion_tokens if usage else "?"}')
         return result
+
+    def _status_message(self, status):
+        hints = {
+            400: 'Запрос отклонён: проверьте параметры и поддержку JSON выбранной моделью.',
+            401: 'Ключ API не принят: проверьте ROUTERAI_API_KEY.',
+            402: 'Недостаточно средств: проверьте баланс RouterAI.',
+            403: 'Доступ запрещён: проверьте разрешения ключа и доступ к модели.',
+            404: 'Модель или адрес API не найдены: проверьте ID модели и base_url.',
+            429: 'Достигнут лимит запросов или токенов: проверьте ограничения RouterAI.',
+            503: 'Модель или её провайдер недоступны. Проверьте доступность модели в каталоге RouterAI; повтор позже поможет только при временном сбое.',
+        }
+        hint = hints.get(status, 'Сбой RouterAI или провайдера.' if status >= 500 else 'Запрос отклонён RouterAI.')
+        return f'RouterAI: HTTP {status}, модель {self.model}. {hint} Автоматического повтора нет.'

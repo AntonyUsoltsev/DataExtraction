@@ -1,7 +1,6 @@
-"""Читаемый вывод извлечённых фактов и их источников."""
-
-
 class ConsoleReporter:
+    """Показывает факты, источники и предупреждения в консоли."""
+
     def show(self, page, facts, warnings, show_sources=False):
         print(f'\n{facts.url}\nБлоков после LR и правил сайта: {len(page.blocks)}')
         print('Извлечённые сведения:')

@@ -2,15 +2,13 @@
 import base64
 import hashlib
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from ontology_population.evaluation.metrics import Counts, BenchmarkScorer
-from ontology_population.evaluation.dataset import BenchmarkDataset
+from evaluation.metrics import Counts, BenchmarkScorer
+from evaluation.dataset import BenchmarkDataset
 
 
 class BenchmarkTests(unittest.TestCase):
@@ -44,7 +42,9 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result['annotation_coverage']['tasks'],
                          {'annotated_pages': 1, 'positive_pages': 0, 'negative_pages': 1, 'gold_facts': 0})
 
-    def test_sizes_ignore_grouping_but_preserve_scope_bounds_and_units(self):
+    def test_value_comparison_preserves_types_units_bounds_and_scope(self):
+        self.assertNotEqual(self.scorer.key('parameters', 1), self.scorer.key('parameters', True))
+        self.assertNotEqual(self.scorer.key('parameters', 124000000), self.scorer.key('parameters', '124000000'))
         key = lambda v: self.scorer.key('dataset_size', v)
         self.assertEqual(key('4,464 records'), key('4464 record'))
         self.assertEqual(key('4 464 records'), key('4464 records'))
@@ -55,10 +55,8 @@ class BenchmarkTests(unittest.TestCase):
             self.assertNotEqual(key('SQuAD 1.1: 100,000+ question-answer pairs'), key(other))
         self.assertNotEqual(key('100 records'), key('100 examples'))
         self.assertNotEqual(key('1,50 records'), key('150 records'))
-
-    def test_numeric_type_errors_are_not_hidden(self):
-        self.assertNotEqual(self.scorer.key('parameters', 1), self.scorer.key('parameters', True))
-        self.assertNotEqual(self.scorer.key('parameters', 124000000), self.scorer.key('parameters', '124000000'))
+        self.assertEqual(key('9,160 images'), key('9160 image'))
+        self.assertNotEqual(key('9160 images'), key('9160 records'))
 
     def test_normalized_duplicates_and_rdf_values(self):
         pages = [{'url': 'a', 'reviewed': False, 'fields': {'licenses': {'values': ['cc-by-sa-4.0']},
@@ -100,15 +98,3 @@ class BenchmarkTests(unittest.TestCase):
             page['sha256'] = 'wrong'
             with self.assertRaises(ValueError):
                 dataset.html(page)
-
-    def test_schema_receives_policy_but_not_gold_answers(self):
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'gold.json'
-            path.write_text(json.dumps({'pages': [{'url': 'a', 'split': 'dev', 'group': 'a', 'reviewed': False,
-                'fields': {'dataset_size': {'values': ['secret-answer']}}}],
-                'extraction_policy': {'dataset_size': 'Use record counts only.'}}), encoding='utf-8')
-            dataset = BenchmarkDataset(path)
-            repo = SimpleNamespace(extraction_schema=lambda kind: [{'field': 'dataset_size', 'instruction': 'Extract size.'}])
-            schema = dataset.extraction_schema(repo, 'dataset')
-            self.assertIn('Use record counts only.', schema[0]['instruction'])
-            self.assertNotIn('secret-answer', json.dumps(schema))

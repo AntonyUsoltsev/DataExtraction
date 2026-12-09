@@ -6,6 +6,8 @@ from .value_canonicalizer import ValueCanonicalizer
 
 @dataclass
 class Counts:
+    """Счётчики TP/FP/FN и производные метрики для множеств значений."""
+
     tp: int = 0
     fp: int = 0
     fn: int = 0
@@ -23,6 +25,8 @@ class Counts:
 
 
 class BenchmarkScorer:
+    """Сравнивает факты по страницам и полям, отдельно учитывая пропуски разметки и ошибки выполнения."""
+
     def __init__(self, repository):
         self.canonicalizer = ValueCanonicalizer(repository)
 

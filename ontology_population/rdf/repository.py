@@ -1,4 +1,3 @@
-"""Единый RDF-слой: чтение, сопоставление фактов, аудит и сохранение онтологии."""
 import hashlib
 from pathlib import Path
 
@@ -23,6 +22,8 @@ def resource_properties(kind):
 
 
 class OntologyRepository:
+    """Читает TTL, предоставляет схему и справочники, сопоставляет факты с RDF и сохраняет граф."""
+
     def __init__(self, path: str | Path):
         self.path = Path(path)
         self.graph = Graph().parse(data=self.path.read_bytes(), format='turtle')
@@ -79,6 +80,15 @@ class OntologyRepository:
         return any(expected in self.graph.transitive_objects(cls, RDFS.subClassOf)
                    for cls in self.graph.objects(subject, RDF.type))
 
+    def clear_resource_facts(self, url: str, kind: str) -> None:
+        """Убирает из графа в памяти прежние целевые факты для независимой оценки записи."""
+        properties = resource_properties(kind)
+        subjects = {s for s, value in self.graph.subject_objects(properties['url']) if str(value) == url}
+        for subject in subjects:
+            for field, predicate in properties.items():
+                if field not in {'name', 'url'}:
+                    self.graph.remove((subject, predicate, None))
+
     def extraction_schema(self, kind: str) -> list[dict]:
         """Подмножество свойств, для которых реализована проверка и запись."""
         if kind not in {'model', 'dataset'}:
@@ -89,7 +99,7 @@ class OntologyRepository:
             'dataset_size': 'Number of records/examples or volume with units. Exclude feature/column counts and file previews. Copy the quantity with units. Include version or split in scope if stated; quote must include scope. Never merge sizes from different versions or splits.',
             'languages': 'Languages of the dataset content. Return en for English or ru for Russian, one fact per language.',
             'licenses': 'License of THIS dataset, normalized to its identifier, one fact per license.',
-            'tasks': 'Choose only from choices by value. Prefer the most specific supported task. Classification of flowers is classification, not text classification. Benchmark names (AIME, GPQA, LiveCodeBench), scores, reasoning effort and machine learning itself are not tasks. Omit if no exact supported choice.'}
+            'tasks': 'Choose only from choices by value. Prefer the most specific supported task justified by the source. Do not select text classification unless the classified objects are texts. Benchmark names, scores, reasoning effort and machine learning itself are not tasks. Omit if no exact supported choice.'}
         fields = ['description', 'dataset_size', 'languages', 'licenses', 'tasks'] if kind == 'dataset' else ['description', 'parameters', 'tasks']
         properties = resource_properties(kind)
         result = []

@@ -3,8 +3,8 @@ import argparse
 from pathlib import Path
 import sys
 
-# Прямой запуск файла из любой рабочей папки.
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+if __package__ in {None, ''}:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ontology_population.configuration import AppConfig
 from ontology_population.population_service import PopulationService
 

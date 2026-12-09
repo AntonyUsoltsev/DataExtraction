@@ -1,4 +1,3 @@
-"""Сценарий наполнения онтологии независимо от аргументов CLI."""
 import json
 
 from .analysis.page_analyzer import PageAnalyzer
@@ -9,6 +8,8 @@ from .rdf.repository import OntologyRepository
 
 
 class PopulationService:
+    """Выполняет сценарий URL → HTML → факты → RDF, связывая анализатор, извлечение и репозиторий."""
+
     def __init__(self, config, *, analyzer=None, extractor=None, repository=None, reporter=None):
         self.config = config
         self.repository = repository if repository is not None else OntologyRepository(config.ontology)

@@ -8,10 +8,15 @@
 from __future__ import annotations
 
 import argparse
+import sys
+from pathlib import Path
 
-from methods import logistic_regression, readability, trafilatura
-from shared.dataset import load_pages, make_test_ids
-from shared.evaluation import print_comparison_table, print_method_report
+if __package__ in {None, ''}:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from main_content_detection.methods import logistic_regression, readability, trafilatura
+from main_content_detection.shared.dataset import load_pages, make_test_ids
+from main_content_detection.shared.evaluation import print_comparison_table, print_method_report
 
 ALL_METHODS = {
     "lr": logistic_regression.run,

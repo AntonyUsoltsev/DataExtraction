@@ -1,8 +1,10 @@
-"""Нормализация значений без сети и RDF."""
 import re
+from .dataset_size_normalizer import DatasetSizeNormalizer
 
 
 class FactNormalizer:
+    """Приводит лицензии, задачи и размеры к поддержанным значениям с подтверждением цитатой."""
+
     LICENSES = (
         (r'cc[\s-]*by[\s-]*nc[\s-]*sa[\s-]*4\.0', 'cc-by-nc-sa-4.0'),
         (r'cc[\s-]*by[\s-]*sa[\s-]*4\.0', 'cc-by-sa-4.0'),
@@ -11,12 +13,6 @@ class FactNormalizer:
         (r'apache(?: license)?(?:,? version)?[\s-]*2\.0', 'apache-2.0'),
         (r'mit(?: license)?', 'mit'),
     )
-    SIZE = re.compile(
-        r'(?<![\w.,])(?:(?:more than|over|about|approximately|around|at least)\s+)?'
-        r'\d[\d,]*(?:\.\d+)?\s*\+?\s*(?:(?:train(?:ing)?|validation|test|dev)\s+)?'
-        r'(?:question[- ]answer pairs?|records?|responses?|examples?|samples?|rows?|'
-        r'documents?|images?|books?|words?|tokens?|[KMGT]?i?B|bytes?|запис\w*|пример\w*)\b', re.I)
-
     def license(self, value: str, quote: str) -> str:
         def identifiers(text):
             found = set()
@@ -34,20 +30,7 @@ class FactNormalizer:
         raise ValueError('лицензия не подтверждена цитатой')
 
     def dataset_size(self, value: str, quote: str, scope=None) -> str:
-        matches = [m.group().strip() for m in self.SIZE.finditer(quote)]
-        matches = [m for m in matches if value in m or m in value]
-        if len(set(matches)) != 1:
-            raise ValueError('размер должен однозначно содержать число и единицы без количества признаков')
-        size = matches[0]
-        if scope is not None:
-            if not isinstance(scope, str) or not scope.strip() or scope not in quote:
-                raise ValueError('версия или часть датасета не подтверждена цитатой')
-            return f'{scope}: {size}'
-        # Версионные/частичные размеры нельзя выдать за размер всего репозитория.
-        if (re.search(r'\b(?:train(?:ing)?|validation|test|dev|version)\b|\bv\d', quote, re.I)
-                or re.search(r'\b[A-Z][\w-]*\s+\d+\.\d+\b', quote)):
-            raise ValueError('для размера версии или части датасета необходимо поле scope')
-        return size
+        return DatasetSizeNormalizer().normalize(value, quote, scope)
 
     def task(self, value: str, quote: str, choices: list[dict]) -> str:
         key = value.strip().casefold()

@@ -1,4 +1,3 @@
-"""Select a page analyzer by URL."""
 from urllib.parse import urlparse
 
 from .default_page_analyzer import DefaultPageAnalyzer, DEFAULT_MODEL
@@ -7,6 +6,8 @@ from .kaggle_page_analyzer import KagglePageAnalyzer
 
 
 class PageAnalyzer:
+    """Выбирает обработчик HTML по домену страницы."""
+
     def __init__(self, model_path=DEFAULT_MODEL, profiles=None):
         profiles = profiles or {}
         self.default = DefaultPageAnalyzer(model_path, profiles.get('default'))
@@ -31,6 +32,9 @@ class PageAnalyzer:
 
     def analyze(self, url):
         return self.for_url(url).analyze(url)
+
+    def load_html(self, url):
+        return self.for_url(url).load_html(url)
 
     def analyze_html(self, url, html):
         return self.for_url(url).analyze_html(url, html)
